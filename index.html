@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>제52차 SH 장기전세주택 후보 단지 (네이버 지도)</title>
+    <!-- 여기에 발급받은 NCP Maps Client ID를 입력하세요 (Client Secret 아님!) -->
+    <script
+      type="text/javascript"
+      src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=urwpvl28cy"
+    ></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR",
+          sans-serif;
+        color: #1f2937;
+        background: #f3f4f6;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      header {
+        background: #0f172a;
+        color: #fff;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header h1 {
+        font-size: 16px;
+        font-weight: 700;
+      }
+      header .sub {
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+      .container {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+      }
+      .sidebar {
+        width: 340px;
+        max-width: 100%;
+        background: #fff;
+        border-right: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        z-index: 5;
+      }
+      .filters {
+        padding: 12px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: #f9fafb;
+      }
+      .btn-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      button {
+        border: 1px solid #d1d5db;
+        background: #fff;
+        color: #374151;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      button:hover {
+        background: #f3f4f6;
+      }
+      button.active {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+      }
+      button.pin-btn.active {
+        background: #f59e0b;
+        color: #fff;
+        border-color: #d97706;
+      }
+      .slider-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        gap: 8px;
+      }
+      .slider-wrap input[type="range"] {
+        flex: 1;
+      }
+      .list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 10px 12px;
+        cursor: pointer;
+        background: #fff;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .card:hover {
+        border-color: #93c5fd;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      }
+      .card.selected {
+        border-color: #2563eb;
+        background: #eff6ff;
+      }
+      .card-title {
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+      }
+      .badge {
+        font-size: 11px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: #e0e7ff;
+        color: #1d4ed8;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .badge.green {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .card-meta {
+        font-size: 12px;
+        color: #4b5563;
+        margin-top: 4px;
+        line-height: 1.45;
+      }
+      .card-dist {
+        font-size: 12px;
+        color: #d97706;
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      #map-wrap {
+        flex: 1;
+        position: relative;
+        min-width: 0;
+      }
+      #map {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* PC 친화적 커스텀 지도 컨트롤 패널 */
+      .map-controls {
+        position: absolute;
+        right: 16px;
+        bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 15;
+      }
+      .zoom-group {
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      }
+      .ctrl-btn {
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 0;
+        background: #fff;
+        color: #0f172a;
+        font-size: 22px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        line-height: 1;
+      }
+      .ctrl-btn:hover {
+        background: #eff6ff;
+        color: #2563eb;
+      }
+      .ctrl-btn:active {
+        background: #dbeafe;
+      }
+      .ctrl-btn.small-text {
+        font-size: 16px;
+      }
+      .zoom-level {
+        font-size: 11px;
+        font-weight: 700;
+        color: #475569;
+        text-align: center;
+        padding: 4px 0;
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+        user-select: none;
+      }
+      .single-ctrl {
+        width: 42px;
+        height: 42px;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      }
+
+      .shortcut-hint {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        background: rgba(15, 23, 42, 0.78);
+        color: #f8fafc;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        z-index: 12;
+        pointer-events: none;
+      }
+
+      .map-toast {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(15, 23, 42, 0.9);
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        display: none;
+        z-index: 10;
+        white-space: nowrap;
+      }
+      .auth-error {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.96);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+        z-index: 20;
+      }
+      .auth-error div {
+        max-width: 420px;
+        border: 1px solid #fecaca;
+        background: #fef2f2;
+        padding: 18px;
+        border-radius: 10px;
+        color: #991b1b;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .info-box {
+        padding: 10px 12px;
+        font-size: 12px;
+        line-height: 1.5;
+        min-width: 220px;
+      }
+      .info-box h4 {
+        font-size: 13px;
+        margin-bottom: 4px;
+        color: #111827;
+      }
+      .info-box a {
+        display: inline-block;
+        margin-top: 6px;
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column-reverse;
+        }
+        .sidebar {
+          width: 100%;
+          height: 42%;
+          border-right: none;
+          border-top: 1px solid #e5e7eb;
+        }
+        #map-wrap {
+          height: 58%;
+        }
+        .shortcut-hint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>제52차 SH 장기전세 후보 단지 (강서·양천·영등포)</h1>
+        <div class="sub">
+          네이버 지도 v3 · 클릭 시 거리 계산 &amp; 길찾기 연동
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="fitBoundsBtn">↺ 전체 보기</button>
+        <button id="goPinBtn">★ 내 핀으로</button>
+        <button id="pinModeBtn" class="pin-btn">⭐ 관심 위치 핀 찍기</button>
+        <button id="clearPinBtn">핀 삭제</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <aside class="sidebar">
+        <div class="filters">
+          <div class="btn-row" id="districtFilters">
+            <button class="active" data-district="ALL">전체</button>
+            <button data-district="강서구">강서구</button>
+            <button data-district="양천구">양천구</button>
+            <button data-district="영등포구">영등포구</button>
+          </div>
+          <div class="btn-row" id="sizeFilters">
+            <button class="active" data-size="ALL">전체 평형</button>
+            <button data-size="84">84㎡만</button>
+            <button data-size="SMALL">59㎡ 이하</button>
+          </div>
+          <div class="slider-wrap">
+            <span>최대 보증금</span>
+            <input
+              type="range"
+              id="depositSlider"
+              min="30000"
+              max="95000"
+              step="1000"
+              value="95000"
+            />
+            <strong id="depositLabel">9.5억</strong>
+          </div>
+          <div style="font-size: 11px; color: #6b7280" id="countLabel">
+            총 17개 단지
+          </div>
+        </div>
+        <div class="list" id="complexList"></div>
+      </aside>
+
+      <div id="map-wrap">
+        <div id="map"></div>
+
+        <!-- 커스텀 + / - 확대·축소 컨트롤 -->
+        <div class="map-controls" aria-label="지도 확대 축소 컨트롤">
+          <div class="zoom-group">
+            <button
+              type="button"
+              class="ctrl-btn"
+              id="zoomInBtn"
+              title="확대 (+)"
+            >
+              +
+            </button>
+            <div class="zoom-level" id="zoomLevelText">12</div>
+            <button
+              type="button"
+              class="ctrl-btn"
+              id="zoomOutBtn"
+              title="축소 (-)"
+            >
+              −
+            </button>
+          </div>
+          <button
+            type="button"
+            class="ctrl-btn single-ctrl small-text"
+            id="floatFitBtn"
+            title="전체 단지 보기 (0)"
+          >
+            ↺
+          </button>
+        </div>
+
+        <div class="shortcut-hint">
+          단축키: + / - 확대·축소 · 방향키 이동 · 0 전체 보기 · Esc 취소
+        </div>
+        <div class="map-toast" id="mapToast">
+          지도를 클릭해 내 관심 위치(직장·현재 집 등)를 지정하세요 (Esc 취소)
+        </div>
+        <div class="auth-error" id="authError">
+          <div>
+            <strong>네이버 지도 인증에 실패했습니다.</strong><br /><br />
+            1. <code>index.html</code>의 <code>YOUR_CLIENT_ID</code>를 발급받은
+            Client ID로 교체했는지 확인하세요.<br />
+            2. NCP 콘솔의 <strong>Web 서비스 URL</strong>에 현재 브라우저 주소가
+            정확히 등록되어 있는지 확인하세요.<br />
+            3. 파일을 더블클릭(<code>file://</code>)이 아닌 Live Server나 GitHub
+            Pages로 열어야 합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.navermap_authFailure = function () {
+        document.getElementById("authError").style.display = "flex";
+      };
+
+      const complexes = [
+        {
+          id: 1,
+          name: "마곡엠밸리 (1~8, 10~12, 14~15)",
+          district: "강서구",
+          type: "건설형(SH)",
+          size: 84,
+          units: 78,
+          deposit: 59904,
+          year: "2014~2016",
+          lat: 37.5602,
+          lng: 126.826,
+        },
+        {
+          id: 2,
+          name: "마곡수명산파크 3단지",
+          district: "강서구",
+          type: "건설형(SH)",
+          size: 84,
+          units: 40,
+          deposit: 50934,
+          year: "2007",
+          lat: 37.5522,
+          lng: 126.8268,
+        },
+        {
+          id: 3,
+          name: "강서한강자이",
+          district: "강서구",
+          type: "매입형(서울시)",
+          size: 84,
+          units: 3,
+          deposit: 60996,
+          year: "2013",
+          lat: 37.567,
+          lng: 126.8471,
+        },
+        {
+          id: 4,
+          name: "마곡푸르지오",
+          district: "강서구",
+          type: "매입형(SH)",
+          size: 84,
+          units: 1,
+          deposit: 49296,
+          year: "2008",
+          lat: 37.5687,
+          lng: 126.8148,
+        },
+        {
+          id: 5,
+          name: "보람더하임",
+          district: "강서구",
+          type: "매입형(SH)",
+          size: 84,
+          units: 1,
+          deposit: 51324,
+          year: "2008",
+          lat: 37.5476,
+          lng: 126.8744,
+        },
+        {
+          id: 6,
+          name: "신마곡 벽산블루밍",
+          district: "강서구",
+          type: "매입형(서울시)",
+          size: 84,
+          units: 1,
+          deposit: 47736,
+          year: "2020",
+          lat: 37.5714,
+          lng: 126.8095,
+        },
+        {
+          id: 7,
+          name: "신정이펜하우스 (1~4단지)",
+          district: "양천구",
+          type: "건설형(SH)",
+          size: 84,
+          units: 17,
+          deposit: 37752,
+          year: "2011",
+          lat: 37.515,
+          lng: 126.8265,
+        },
+        {
+          id: 8,
+          name: "목동센트럴푸르지오",
+          district: "양천구",
+          type: "매입형(서울시)",
+          size: 84,
+          units: 2,
+          deposit: 90480,
+          year: "2015",
+          lat: 37.5262,
+          lng: 126.8745,
+        },
+        {
+          id: 9,
+          name: "마곡엠밸리 9단지",
+          district: "강서구",
+          type: "건설형(SH)",
+          size: 59,
+          units: 6,
+          deposit: 52962,
+          year: "2021",
+          lat: 37.5588,
+          lng: 126.8235,
+        },
+        {
+          id: 10,
+          name: "마곡힐스테이트",
+          district: "강서구",
+          type: "매입형(서울시)",
+          size: 59,
+          units: 1,
+          deposit: 51090,
+          year: "2015",
+          lat: 37.5592,
+          lng: 126.835,
+        },
+        {
+          id: 11,
+          name: "강서센트레빌",
+          district: "강서구",
+          type: "매입형(SH)",
+          size: 59,
+          units: 1,
+          deposit: 34944,
+          year: "2010",
+          lat: 37.572,
+          lng: 126.8122,
+        },
+        {
+          id: 12,
+          name: "신정숲속마을",
+          district: "양천구",
+          type: "건설형(SH)",
+          size: 59,
+          units: 8,
+          deposit: 31044,
+          year: "2010",
+          lat: 37.518,
+          lng: 126.8375,
+        },
+        {
+          id: 13,
+          name: "양천롯데캐슬",
+          district: "양천구",
+          type: "매입형(서울시)",
+          size: 59,
+          units: 2,
+          deposit: 30342,
+          year: "2008",
+          lat: 37.527,
+          lng: 126.8685,
+        },
+        {
+          id: 14,
+          name: "수명산롯데캐슬",
+          district: "양천구",
+          type: "매입형(SH)",
+          size: 59,
+          units: 1,
+          deposit: 29172,
+          year: "2009",
+          lat: 37.5415,
+          lng: 126.8315,
+        },
+        {
+          id: 15,
+          name: "문래동모아미래도",
+          district: "영등포구",
+          type: "매입형(서울시)",
+          size: 59,
+          units: 1,
+          deposit: 43446,
+          year: "2013",
+          lat: 37.521,
+          lng: 126.8902,
+        },
+        {
+          id: 16,
+          name: "보라매신동아파밀리에",
+          district: "영등포구",
+          type: "매입형(서울시)",
+          size: 59,
+          units: 1,
+          deposit: 36270,
+          year: "2012",
+          lat: 37.493,
+          lng: 126.9065,
+        },
+        {
+          id: 17,
+          name: "신길 AK 푸르지오",
+          district: "영등포구",
+          type: "매입형(서울시)",
+          size: 49,
+          units: 2,
+          deposit: 39858,
+          year: "2024",
+          lat: 37.5015,
+          lng: 126.9125,
+        },
+      ];
+
+      let state = {
+        district: "ALL",
+        size: "ALL",
+        maxDeposit: 95000,
+        selectedId: null,
+        pinMode: false,
+        myPin: JSON.parse(localStorage.getItem("sh_my_pin") || "null"),
+      };
+
+      function formatDeposit(v) {
+        const eok = Math.floor(v / 10000);
+        const man = v % 10000;
+        return man > 0 ? `${eok}억 ${man.toLocaleString()}만` : `${eok}억`;
+      }
+
+      function haversineKm(lat1, lng1, lat2, lng2) {
+        const R = 6371;
+        const dLat = ((lat2 - lat1) * Math.PI) / 180;
+        const dLng = ((lng2 - lng1) * Math.PI) / 180;
+        const a =
+          Math.sin(dLat / 2) ** 2 +
+          Math.cos((lat1 * Math.PI) / 180) *
+            Math.cos((lat2 * Math.PI) / 180) *
+            Math.sin(dLng / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      // 기본 zoomControl은 끄고, 커스텀 + / - 패널 사용
+      const map = new naver.maps.Map("map", {
+        center: new naver.maps.LatLng(37.542, 126.855),
+        zoom: 12,
+        minZoom: 8,
+        maxZoom: 20,
+        scrollWheel: true,
+        keyboardShortcuts: true,
+        zoomControl: false,
+      });
+
+      const zoomLevelText = document.getElementById("zoomLevelText");
+      function updateZoomLabel() {
+        zoomLevelText.textContent = map.getZoom();
+      }
+      naver.maps.Event.addListener(map, "zoom_changed", updateZoomLabel);
+      updateZoomLabel();
+
+      function zoomIn() {
+        map.setZoom(Math.min(map.getZoom() + 1, 20), true);
+      }
+      function zoomOut() {
+        map.setZoom(Math.max(map.getZoom() - 1, 8), true);
+      }
+
+      const markers = new Map();
+      const infoWindow = new naver.maps.InfoWindow({
+        borderWidth: 1,
+        borderColor: "#cbd5e1",
+        backgroundColor: "#fff",
+      });
+      let myPinMarker = null;
+      let distLine = null;
+
+      function updateMyPinMarker() {
+        if (myPinMarker) {
+          myPinMarker.setMap(null);
+          myPinMarker = null;
+        }
+        if (!state.myPin) return;
+        myPinMarker = new naver.maps.Marker({
+          position: new naver.maps.LatLng(state.myPin.lat, state.myPin.lng),
+          map: map,
+          draggable: true,
+          icon: {
+            content: `<div style="background:#f59e0b;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);">★</div>`,
+            anchor: new naver.maps.Point(14, 14),
+          },
+        });
+        naver.maps.Event.addListener(myPinMarker, "dragend", (e) => {
+          state.myPin = { lat: e.coord.lat(), lng: e.coord.lng() };
+          localStorage.setItem("sh_my_pin", JSON.stringify(state.myPin));
+          render();
+        });
+      }
+
+      function drawDistanceLine(target) {
+        if (distLine) {
+          distLine.setMap(null);
+          distLine = null;
+        }
+        if (!state.myPin || !target) return;
+        distLine = new naver.maps.Polyline({
+          map: map,
+          path: [
+            new naver.maps.LatLng(state.myPin.lat, state.myPin.lng),
+            new naver.maps.LatLng(target.lat, target.lng),
+          ],
+          strokeColor: "#d97706",
+          strokeWeight: 3,
+          strokeStyle: "shortdash",
+          strokeOpacity: 0.9,
+        });
+      }
+
+      function selectComplex(c, pan = true) {
+        state.selectedId = c.id;
+        const distText = state.myPin
+          ? `<br><strong style="color:#d97706;">내 관심 핀 직선거리: ${haversineKm(state.myPin.lat, state.myPin.lng, c.lat, c.lng).toFixed(2)} km</strong>`
+          : "";
+        infoWindow.setContent(`
+        <div class="info-box">
+          <h4>${c.name}</h4>
+          <div>${c.district} · ${c.type} · ${c.size}㎡</div>
+          <div>모집(예비): <strong>${c.units}호</strong> · 준공 ${c.year}년</div>
+          <div>보증금: <strong>${formatDeposit(c.deposit)}원</strong>${distText}</div>
+          <a href="https://map.naver.com/p/search/${encodeURIComponent(c.district + " " + c.name.split("(")[0])}" target="_blank" rel="noopener">네이버 지도에서 자세히 보기 →</a>
+        </div>
+      `);
+        const m = markers.get(c.id);
+        if (m) infoWindow.open(map, m);
+        if (pan) map.panTo(new naver.maps.LatLng(c.lat, c.lng));
+        drawDistanceLine(c);
+        renderListOnly();
+      }
+
+      function getFiltered() {
+        return complexes.filter((c) => {
+          if (state.district !== "ALL" && c.district !== state.district)
+            return false;
+          if (state.size === "84" && c.size !== 84) return false;
+          if (state.size === "SMALL" && c.size > 59) return false;
+          if (c.deposit > state.maxDeposit) return false;
+          return true;
+        });
+      }
+
+      function fitAllVisible() {
+        const items = getFiltered();
+        if (items.length === 0) return;
+        const bounds = new naver.maps.LatLngBounds();
+        items.forEach((c) =>
+          bounds.extend(new naver.maps.LatLng(c.lat, c.lng)),
+        );
+        if (state.myPin)
+          bounds.extend(
+            new naver.maps.LatLng(state.myPin.lat, state.myPin.lng),
+          );
+        map.fitBounds(bounds, { top: 48, right: 64, bottom: 48, left: 48 });
+      }
+
+      function renderListOnly() {
+        const listEl = document.getElementById("complexList");
+        const items = getFiltered();
+        document.getElementById("countLabel").textContent =
+          `총 ${items.length}개 단지`;
+        listEl.innerHTML = "";
+        items.forEach((c) => {
+          const card = document.createElement("div");
+          card.className =
+            "card" + (c.id === state.selectedId ? " selected" : "");
+          const distHtml = state.myPin
+            ? `<div class="card-dist">★ 관심 위치에서 약 ${haversineKm(state.myPin.lat, state.myPin.lng, c.lat, c.lng).toFixed(2)} km</div>`
+            : "";
+          card.innerHTML = `
+          <div class="card-title">
+            <span>${c.name}</span>
+            <span class="badge ${c.size === 84 ? "" : "green"}">${c.size}㎡</span>
+          </div>
+          <div class="card-meta">
+            ${c.district} · ${c.type} · ${c.year}년<br>
+            보증금 <strong>${formatDeposit(c.deposit)}원</strong> · 예비 <strong>${c.units}호</strong>
+          </div>
+          ${distHtml}
+        `;
+          card.addEventListener("click", () => selectComplex(c, true));
+          listEl.appendChild(card);
+        });
+      }
+
+      function render() {
+        const items = getFiltered();
+        const visibleIds = new Set(items.map((i) => i.id));
+
+        complexes.forEach((c) => {
+          let m = markers.get(c.id);
+          if (!m) {
+            const color = c.size === 84 ? "#2563eb" : "#16a34a";
+            m = new naver.maps.Marker({
+              position: new naver.maps.LatLng(c.lat, c.lng),
+              map: map,
+              title: c.name,
+              icon: {
+                content: `<div style="background:${color};color:#fff;padding:4px 8px;border-radius:14px;font-size:11px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.28);white-space:nowrap;">${c.size}㎡ · ${formatDeposit(c.deposit)}</div>`,
+                anchor: new naver.maps.Point(40, 14),
+              },
+            });
+            naver.maps.Event.addListener(m, "click", () =>
+              selectComplex(c, false),
+            );
+            markers.set(c.id, m);
+          }
+          m.setMap(visibleIds.has(c.id) ? map : null);
+        });
+
+        if (state.selectedId) {
+          const target = items.find((c) => c.id === state.selectedId);
+          if (target) drawDistanceLine(target);
+          else {
+            infoWindow.close();
+            drawDistanceLine(null);
+          }
+        }
+        renderListOnly();
+      }
+
+      function setPinMode(on) {
+        state.pinMode = on;
+        document.getElementById("pinModeBtn").classList.toggle("active", on);
+        document.getElementById("mapToast").style.display = on
+          ? "block"
+          : "none";
+      }
+
+      // 지도 클릭으로 관심 위치 핀 찍기
+      naver.maps.Event.addListener(map, "click", (e) => {
+        if (!state.pinMode) return;
+        state.myPin = { lat: e.coord.lat(), lng: e.coord.lng() };
+        localStorage.setItem("sh_my_pin", JSON.stringify(state.myPin));
+        setPinMode(false);
+        updateMyPinMarker();
+        render();
+      });
+
+      // 버튼 이벤트 바인딩
+      document.getElementById("zoomInBtn").addEventListener("click", zoomIn);
+      document.getElementById("zoomOutBtn").addEventListener("click", zoomOut);
+      document
+        .getElementById("floatFitBtn")
+        .addEventListener("click", fitAllVisible);
+      document
+        .getElementById("fitBoundsBtn")
+        .addEventListener("click", fitAllVisible);
+      document.getElementById("goPinBtn").addEventListener("click", () => {
+        if (!state.myPin) {
+          setPinMode(true);
+          return;
+        }
+        map.panTo(new naver.maps.LatLng(state.myPin.lat, state.myPin.lng));
+        map.setZoom(15, true);
+      });
+
+      // 키보드 단축키
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")
+          return;
+        if (e.key === "+" || e.key === "=") {
+          e.preventDefault();
+          zoomIn();
+        } else if (e.key === "-" || e.key === "_") {
+          e.preventDefault();
+          zoomOut();
+        } else if (e.key === "0") {
+          e.preventDefault();
+          fitAllVisible();
+        } else if (e.key === "Escape") {
+          setPinMode(false);
+          infoWindow.close();
+        }
+      });
+
+      document.querySelectorAll("#districtFilters button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll("#districtFilters button")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.district = btn.dataset.district;
+          render();
+        });
+      });
+
+      document.querySelectorAll("#sizeFilters button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll("#sizeFilters button")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.size = btn.dataset.size;
+          render();
+        });
+      });
+
+      const slider = document.getElementById("depositSlider");
+      slider.addEventListener("input", () => {
+        state.maxDeposit = Number(slider.value);
+        document.getElementById("depositLabel").textContent =
+          (state.maxDeposit / 10000).toFixed(1) + "억";
+        render();
+      });
+
+      document.getElementById("pinModeBtn").addEventListener("click", () => {
+        setPinMode(!state.pinMode);
+      });
+
+      document.getElementById("clearPinBtn").addEventListener("click", () => {
+        state.myPin = null;
+        localStorage.removeItem("sh_my_pin");
+        updateMyPinMarker();
+        drawDistanceLine(null);
+        render();
+      });
+
+      updateMyPinMarker();
+      render();
+    </script>
+  </body>
+</html>
