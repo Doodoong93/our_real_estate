@@ -23,7 +23,7 @@
     header {
       background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
+      padding: 9px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -35,37 +35,115 @@
     header .sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
     .header-right { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-    /* 소득 입력 바 */
+    /* 소득·가구 기준 바 */
     .income-bar {
       background: #1e293b;
       color: #f8fafc;
-      padding: 8px 16px;
+      padding: 7px 16px;
       display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 6px;
       font-size: 12px;
       border-top: 1px solid #334155;
     }
-    .income-group { display: flex; align-items: center; gap: 6px; }
-    .income-group label { color: #cbd5e1; font-weight: 600; white-space: nowrap; }
-    .income-group input {
-      width: 78px;
-      padding: 4px 7px;
+    .income-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 라디오 세그먼트 토글 */
+    .mode-toggle {
+      display: inline-flex;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .mode-option {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mode-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .mode-option span {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .mode-option input[type="radio"]:checked + span {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    .mode-option input[type="radio"]:focus-visible + span {
+      outline: 2px solid #93c5fd;
+      outline-offset: 1px;
+    }
+    .mode-option:hover span { color: #e2e8f0; }
+
+    .income-group { display: flex; align-items: center; gap: 5px; }
+    .income-group label { color: #cbd5e1; font-weight: 600; white-space: nowrap; font-size: 11.5px; }
+    .income-group input, .income-group select {
+      padding: 3.5px 6px;
       border-radius: 5px;
       border: 1px solid #475569;
       background: #0f172a;
       color: #fff;
       font-size: 12px;
-      text-align: right;
     }
-    .income-group input:focus { outline: none; border-color: #60a5fa; }
+    .income-group input { width: 102px; text-align: right; }
+    .income-group input.unit-annual { width: 76px; }
+    .income-group input.small-won { width: 88px; }
+    .income-group input:focus, .income-group select:focus { outline: none; border-color: #60a5fa; }
+    .income-hint { font-size: 10.5px; color: #94a3b8; white-space: nowrap; }
+
+    .bar-mini-btn {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bar-mini-btn:hover { background: #334155; color: #fff; }
+
+    .save-status {
+      font-size: 10.5px;
+      color: #86efac;
+      background: rgba(22, 101, 52, 0.35);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .save-status.flash { background: rgba(22, 163, 74, 0.72); color: #fff; }
+
     .income-summary {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
       color: #e2e8f0;
+      font-size: 11.5px;
     }
     .pill {
       display: inline-block;
@@ -78,6 +156,10 @@
     }
     .pill.dual { background: #1d4ed8; }
     .pill.single { background: #0f766e; }
+    .pill.basis-monthly { background: #15803d; }
+    .pill.basis-annual { background: #b45309; }
+    .pill.warn { background: #b91c1c; }
+
     .toggle-label {
       display: inline-flex;
       align-items: center;
@@ -87,12 +169,13 @@
       font-weight: 600;
       margin-left: auto;
       user-select: none;
+      font-size: 11.5px;
     }
     .toggle-label input { cursor: pointer; }
 
     .container { flex: 1; display: flex; min-height: 0; }
     .sidebar {
-      width: 390px;
+      width: 405px;
       max-width: 100%;
       background: #fff;
       border-right: 1px solid #e5e7eb;
@@ -186,6 +269,7 @@
     }
     .card.new-9th { border-left-color: #7c3aed; background: #faf5ff; }
     .card.small { border-left-color: #16a34a; }
+    .card.over85 { border-left-color: #0284c7; }
     .card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
     .card.selected { box-shadow: 0 0 0 2px #2563eb inset; background: #eff6ff; }
     .card.ineligible {
@@ -217,6 +301,7 @@
     .badge.amber { background: #fef3c7; color: #b45309; }
     .badge.gray { background: #e5e7eb; color: #4b5563; }
     .badge.red { background: #fee2e2; color: #b91c1c; }
+    .badge.sky { background: #e0f2fe; color: #0369a1; }
     .card-meta {
       font-size: 11.5px;
       color: #374151;
@@ -261,10 +346,51 @@
       margin-bottom: 6px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
+      flex-wrap: wrap;
     }
-    .report-box ul { padding-left: 16px; margin-top: 4px; }
+    .report-box ul, .report-box ol { padding-left: 17px; margin-top: 4px; }
     .report-box li { margin-bottom: 4px; }
+    .notice-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #78350f;
+      line-height: 1.5;
+    }
+    .asset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .asset-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+    }
+    .asset-field label { font-weight: 700; color: #334155; }
+    .asset-field input {
+      padding: 5px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 12px;
+      text-align: right;
+    }
+    .asset-result {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
     .map-link {
       display: inline-block;
       border: 1px solid #bfdbfe;
@@ -291,7 +417,10 @@
     }
     table.mini th { background: #f8fafc; font-weight: 700; }
     tr.row-ok { background: #f0fdf4; }
+    tr.row-warn { background: #fffbeb; }
     tr.row-no { background: #f3f4f6; color: #6b7280; }
+    .diff-ok { color: #166534; font-size: 10px; display: block; font-weight: 600; }
+    .diff-no { color: #b91c1c; font-size: 10px; display: block; font-weight: 600; }
 
     /* 지도 영역 */
     #map-wrap { flex: 1; position: relative; min-width: 0; }
@@ -404,7 +533,7 @@
       z-index: 30;
     }
     .auth-error div {
-      max-width: 420px;
+      max-width: 440px;
       border: 1px solid #fecaca;
       background: #fef2f2;
       padding: 18px;
@@ -413,31 +542,25 @@
       font-size: 13px;
       line-height: 1.6;
     }
-    .info-box { padding: 10px 12px; font-size: 12px; line-height: 1.5; min-width: 245px; max-width: 290px; }
+    .info-box { padding: 10px 12px; font-size: 12px; line-height: 1.5; min-width: 250px; max-width: 300px; }
     .info-box h4 { font-size: 13px; margin-bottom: 4px; color: #111827; }
     .info-box a { display: inline-block; margin-top: 6px; color: #2563eb; text-decoration: none; font-weight: 600; }
 
     @media (max-width: 768px) {
       .container { flex-direction: column-reverse; }
-      .sidebar { width: 100%; height: 47%; border-right: none; border-top: 1px solid #e5e7eb; }
-      #map-wrap { height: 53%; }
+      .sidebar { width: 100%; height: 48%; border-right: none; border-top: 1px solid #e5e7eb; }
+      #map-wrap { height: 52%; }
       .toggle-label { margin-left: 0; }
       .shortcut-hint { display: none; }
+      .income-bar { padding: 7px 12px; }
     }
-    .who { border:1px solid #e5e7eb; border-radius:6px; padding:6px 10px 10px; margin-top:8px; }
-    .who legend { font-weight:700; padding:0 4px; }
-    .who div { margin-top:4px; }
-    .who input { width:58px; padding:4px 6px; border:1px solid #94a3b8; border-radius:5px; text-align:right; font-size:13px; }
-    .who-extra { margin:10px 0 8px; }
-    .hint { font-size:11px; color:#64748b; }
-    .total { font-size:26px; font-weight:800; color:#6d28d9; font-variant-numeric:tabular-nums; }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>SH 제9차 미리내집 · 제52차 장기전세 통합 지도 리포트</h1>
-      <div class="sub">공고일 2026.12.21 · 강서·양천·영등포 후보 단지 · 현 전세 만기 2028.01.09 기준</div>
+      <div class="sub">공고일 2026.12.21 · 강서·양천·영등포 전체 공급 단지 · 현 전세 만기 2028.01.09 기준</div>
     </div>
     <div class="header-right">
       <button id="fitBoundsBtn">↺ 전체 보기</button>
@@ -448,19 +571,71 @@
   </header>
 
   <div class="income-bar">
-    <div class="income-group">
-      <label for="myIncome">본인 연봉(만원)</label>
-      <input type="number" id="myIncome" value="4900" min="0" step="100" />
+    <!-- 1행: 라디오 토글 + 본인/배우자/기타 소득 입력 + 데이터 유지 제어 -->
+    <div class="income-row">
+      <div class="mode-toggle" role="radiogroup" aria-label="소득 입력 기준 선택">
+        <label class="mode-option" title="사회보장정보시스템 상시근로소득 1순위 기준 (국민건강보험 앱 보수월액 원 단위)">
+          <input type="radio" name="incomeMode" value="monthly" checked />
+          <span>건강보험 보수월액</span>
+        </label>
+        <label class="mode-option" title="원천징수 연간 총급여를 12로 나눠 참고 판정">
+          <input type="radio" name="incomeMode" value="annual" />
+          <span>연봉(원천징수)</span>
+        </label>
+      </div>
+
+      <div class="income-group">
+        <label for="myIncome" id="myIncomeLabel">본인 보수월액(원)</label>
+        <input type="number" id="myIncome" min="0" step="10000" />
+        <span class="income-hint" id="myIncomeHint"></span>
+      </div>
+
+      <div class="income-group" id="spouseGroup">
+        <label for="spouseIncome" id="spouseIncomeLabel">배우자 보수월액(원)</label>
+        <input type="number" id="spouseIncome" min="0" step="10000" />
+        <span class="income-hint" id="spouseIncomeHint"></span>
+      </div>
+
+      <div class="income-group" title="사업·재산(임대·이자·배당·연금)·공적이전소득 등 월 환산 합산액 (맞벌이 인정 소득과 무관)">
+        <label for="otherMonthly">기타 합산 월소득(원)</label>
+        <input type="number" id="otherMonthly" class="small-won" min="0" step="10000" value="0" />
+      </div>
+
+      <button type="button" class="bar-mini-btn" id="copyOtherModeBtn" title="다른 모드에 저장된 값을 환산해 현재 모드로 복사합니다">연봉÷12 복사</button>
+      <button type="button" class="bar-mini-btn" id="resetIncomeBtn" title="저장된 입력값을 초기 기본값으로 되돌립니다">↺ 초기화</button>
+      <span class="save-status" id="saveStatus" title="입력한 두 모드의 값과 가구 기준이 브라우저(localStorage)에 자동 저장됩니다">자동 저장됨</span>
     </div>
-    <div class="income-group">
-      <label for="spouseIncome">배우자 연봉(만원)</label>
-      <input type="number" id="spouseIncome" value="5500" min="0" step="100" />
+
+    <!-- 2행: 가구원수 · 출생자녀 가산 · 실시간 합산 요약 · 30% 납부유예 -->
+    <div class="income-row">
+      <div class="income-group">
+        <label for="householdSize">가구원수(태아포함)</label>
+        <select id="householdSize">
+          <option value="1">1인 가구</option>
+          <option value="2" selected>2인 가구</option>
+          <option value="3">3인 가구</option>
+          <option value="4">4인 가구</option>
+          <option value="5">5인 가구</option>
+          <option value="6">6인 가구</option>
+        </select>
+      </div>
+
+      <div class="income-group">
+        <label for="childBonus">출생자녀 가산(23.3.28~)</label>
+        <select id="childBonus">
+          <option value="none" selected>해당없음 (자산 6.62억)</option>
+          <option value="one">① 1명 (52차 +10%p · 자산 7.28억)</option>
+          <option value="two">②·③ 2명+ / 기존미성년 (52차 +20%p · 자산 7.94억)</option>
+        </select>
+      </div>
+
+      <div class="income-summary" id="incomeSummary"></div>
+
+      <label class="toggle-label" title="제9차 미리내집 최초 보증금의 30%를 퇴거 시까지 유예(2026년 기준 연 2.73% 가정)">
+        <input type="checkbox" id="deferToggle" checked />
+        제9차 보증금 30% 납부유예 반영
+      </label>
     </div>
-    <div class="income-summary" id="incomeSummary"></div>
-    <label class="toggle-label" title="제9차 미리내집 최초 보증금의 30%를 퇴거 시까지 유예(연 2.73% 가정)">
-      <input type="checkbox" id="deferToggle" checked />
-      제9차 보증금 30% 납부유예 반영
-    </label>
   </div>
 
   <div class="container">
@@ -468,7 +643,6 @@
       <div class="tabs">
         <button class="tab-btn active" data-tab="list">단지 목록</button>
         <button class="tab-btn" data-tab="report">핵심 보고서</button>
-        <button class="tab-btn" data-tab="score">내 가점</button>
         <button class="tab-btn" data-tab="schedule">일정 / 자격</button>
       </div>
 
@@ -488,13 +662,14 @@
           </div>
           <div class="btn-row" id="sizeFilters">
             <button class="active" data-size="ALL">전체 평형</button>
-            <button data-size="84">84㎡만</button>
             <button data-size="SMALL">59㎡ 이하</button>
+            <button data-size="84">84㎡만</button>
+            <button data-size="OVER85">85㎡ 초과</button>
           </div>
           <div class="slider-wrap">
             <span>최대 보증금</span>
-            <input type="range" id="depositSlider" min="25000" max="95000" step="1000" value="95000" />
-            <strong id="depositLabel">9.5억</strong>
+            <input type="range" id="depositSlider" min="24000" max="120000" step="1000" value="120000" />
+            <strong id="depositLabel">12.0억</strong>
           </div>
           <div class="filter-footer">
             <span id="countLabel">총 0개 단지</span>
@@ -515,33 +690,33 @@
             <ul>
               <li><strong>1트랙 (제9차 신혼 · 1.4~6 접수):</strong> 부부 합산 가점(10점 만점), 보증금 30% 납부유예, 출산 시 20년 연장 및 우선매수청구권 혜택이 있는 <button class="map-link" data-jump="1">📍 마곡 16단지 84㎡</button> 최우선 검토</li>
               <li><strong>하향 대안:</strong> 84㎡ 경쟁 부담 시 공급호수가 약 3배 많은 <button class="map-link" data-jump="2">📍 마곡 16단지 59㎡ (134호)</button> 또는 <button class="map-link" data-jump="12">📍 마곡엠밸리 17단지 59㎡ (24호)</button> 검토</li>
-              <li><strong>2트랙 (제52차 일반 · 1.14~15 접수):</strong> <em>(9차 계약(6.30~7.2)이 52차 발표(7.16)보다 먼저. 9차를 계약하면 52차에서 감점(최대 -6점) 가능성, 입주 전 해지 시 위약금)</em> 84㎡ 대규모 예비입주자 단지인 <button class="map-link" data-jump="5">📍 마곡엠밸리 84㎡ (78호)</button>, <button class="map-link" data-jump="11">📍 마곡수명산파크 3단지 (40호)</button>, <button class="map-link" data-jump="9">📍 신정이펜하우스 (17호)</button> 중 1곳 병행 지원</li>
+              <li><strong>2트랙 (제52차 일반 · 1순위 1.14~15 접수):</strong> 84㎡ 대규모 예비입주자 단지인 <button class="map-link" data-jump="5">📍 마곡엠밸리 84㎡ (78호)</button>, <button class="map-link" data-jump="11">📍 마곡수명산파크 3단지 (40호)</button>, <button class="map-link" data-jump="9">📍 신정이펜하우스 (17호)</button> 중 1곳 병행 지원</li>
             </ul>
           </div>
 
           <div class="report-box">
             <h3>2. 현 전세 만기(2028.01.09) 연계 플랜</h3>
             <ul>
-              <li><strong>마곡 16단지(2028.02 입주 시작 예정):</strong> 만기 뒤 공백은 갱신 후 해지 통지로 대비</li>
-              <li><strong>갱신요구권 (2027.07.09~11.09):</strong> 아직 안 썼다면 11월 초 전에 행사. 갱신 후에는 해지 통지 3개월 뒤 퇴거 가능</li>
-              <li><strong>52차 예비 조기 호출(2027.08~):</strong> 중도 퇴거를 협의하거나 계약하지 않고 포기</li>
-              <li><strong>퇴거일 맞추기:</strong> 입주일이 정해지면 3개월 전에 해지 통지. 마곡16의 2028.02는 입주 시작 예정이라 지연 가능</li>
+              <li><strong>마곡 16단지(2028.02 입주 예정):</strong> 만기와 약 1개월 차이라 1~2개월 단기 연장 협의만으로 이중 부담 없이 신축 환승 가능 (당첨자 5.31 발표 · 동호수 6월 별도 발표 · 예비자 유효기간은 동호수 발표일로부터 1년)</li>
+              <li><strong>제52차 예비 호출 골든타임(2027.11~2028.01):</strong> 만기 2~6개월 전 갱신 거절 통보 후 정상 이동 (예비자 유효기간 2028.07.15까지)</li>
+              <li><strong>조기 호출(2027.08~10):</strong> 중도 퇴거 협의 또는 감점 없는 미계약(단순 포기) 선택 가능</li>
+              <li><strong>호출 지연(2027.10~11 이후):</strong> 묵시적 갱신·계약갱신청구권으로 연장 후 3개월 해지 통지 활용</li>
             </ul>
           </div>
 
           <div class="report-box">
-            <h3>3. 임대인 신용도 및 신축/보증금 비교</h3>
+            <h3>3. 공고문 핵심 유의사항 & 단지 비교</h3>
             <ul>
-              <li><strong>부도·파산 리스크 사실상 없음:</strong> 임대인이 서울시 또는 SH이므로 원 건설사 경영상태와 무관하게 보증금 안전</li>
-              <li><strong>가장 최근 준공 84㎡(재공급):</strong> <button class="map-link" data-jump="4">📍 신마곡 벽산블루밍</button> (2020.11, 각 1호)</li>
-              <li><strong>가장 최근 준공 49㎡(소형):</strong> <button class="map-link" data-jump="19">📍 신길 AK 푸르지오</button> (2024.07, 각 2호)</li>
+              <li><strong>마곡 16단지 개별 유의(제9차 p.47~49):</strong> 시스템에어컨 퇴거 시 원상복구 필수, 지하주차장 옥내소화전 일부 주차면 간섭, 실외기실 전열교환기 천장 무마감 노출, 침실1(벽걸이)·거실(스탠드) 매립배관.</li>
+              <li><strong>제52차 건설형 60㎡ 이하 주의(p.6·28):</strong> 1·2순위는 맞벌이 완화 없이 <strong>70% 이하</strong>만 가능! 70% 초과 맞벌이는 3·4순위(1.19 접수)이며 선순위 500% 초과 시 후순위 마감됨.</li>
+              <li><strong>85㎡ 초과 별도 기준(p.6·29~30):</strong> 주택관리번호 <code>2026000658</code>, 청약예금 가입 2년 + 예치금(102㎡ 초과 1,000만 원). 서울리츠3호(마곡엠밸리 114㎡·신정이펜 114㎡)는 최초 입주연도로부터 20년 만료 시 갱신 거절 가능.</li>
+              <li><strong>최다 신축 재공급:</strong> 84㎡ <button class="map-link" data-jump="4">📍 신마곡 벽산블루밍</button> (2020.11) / 49㎡ <button class="map-link" data-jump="19">📍 신길 AK 푸르지오</button> (2024.07)</li>
               <li><strong>최저 보증금 84㎡:</strong> <button class="map-link" data-jump="9">📍 신정이펜하우스</button> (3억 7,752만 원, 제52차 17호)</li>
-              <li><strong>주의:</strong> 마곡 16단지는 미준공 신축이라 준공·등기 지연에 따른 대출 일정 변수 가능. 30% 납부유예 시 잔여 70% 대출 가능 여부를 은행에 사전 확인 권장</li>
             </ul>
           </div>
 
           <div class="report-box">
-            <h3>4. 권역별 84㎡ 핵심 링크</h3>
+            <h3>4. 권역별 84㎡ 이상 핵심 링크</h3>
             <p style="margin-bottom:4px;color:#4b5563;">버튼을 누르면 지도가 해당 단지로 바로 이동합니다.</p>
             <div class="btn-row">
               <button class="map-link" data-jump="1">마곡16(84)</button>
@@ -550,41 +725,13 @@
               <button class="map-link" data-jump="6">목동센트럴(84)</button>
               <button class="map-link" data-jump="7">강서한강자이</button>
               <button class="map-link" data-jump="9">신정이펜(84)</button>
-              <button class="map-link" data-jump="8">마곡푸르지오</button>
+              <button class="map-link" data-jump="8">마곡푸르지오(84)</button>
               <button class="map-link" data-jump="10">보람더하임</button>
               <button class="map-link" data-jump="11">수명산파크3</button>
+              <button class="map-link" data-jump="26">마곡엠밸리(114)</button>
+              <button class="map-link" data-jump="27">신정이펜(114)</button>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="tab-panel" id="tab-score">
-        <div class="scroll-area">
-          <div class="report-box">
-            <h3>거주기간·납입회차 입력</h3>
-            <p class="hint">거주기간은 만 19세 이후, 서울 최종 전입일부터 2026.12.21까지입니다. 회차는 청약홈 순위확인서의 납입인정회차입니다.</p>
-            <fieldset class="who">
-              <legend>본인</legend>
-              <div>서울 연속거주 <input type="number" min="0" max="80" id="aY" aria-label="본인 거주 년" /> 년 <input type="number" min="0" max="11" id="aM" aria-label="본인 거주 개월" /> 개월</div>
-              <div>청약 납입인정회차 <input type="number" min="0" max="600" id="aC" aria-label="본인 납입인정회차" /> 회</div>
-            </fieldset>
-            <fieldset class="who">
-              <legend>배우자</legend>
-              <div>서울 연속거주 <input type="number" min="0" max="80" id="bY" aria-label="배우자 거주 년" /> 년 <input type="number" min="0" max="11" id="bM" aria-label="배우자 거주 개월" /> 개월</div>
-              <div>청약 납입인정회차 <input type="number" min="0" max="600" id="bC" aria-label="배우자 납입인정회차" /> 회</div>
-            </fieldset>
-            <div class="who-extra">제9차 장기전세 계약 이력 감점
-              <select id="penalty">
-                <option value="0">없음</option>
-                <option value="6">3년 이내 (-6점)</option>
-                <option value="4">5년 이내 (-4점)</option>
-                <option value="2">그 이전 (-2점)</option>
-              </select>
-            </div>
-            <button type="button" id="scoreReset">입력 지우기</button>
-          </div>
-          <div class="report-box" aria-live="polite"><h3>제9차 미리내집 (부부 합산)</h3><div id="score9"></div></div>
-          <div class="report-box" aria-live="polite"><h3>제52차 (신청자 1명 기준, 2개 항목만)</h3><div id="score52"></div></div>
         </div>
       </div>
 
@@ -592,11 +739,50 @@
       <div class="tab-panel" id="tab-schedule">
         <div class="scroll-area">
           <div class="report-box">
-            <h3>실시간 2인 가구 소득 판정표</h3>
+            <h3>
+              <span id="incomeTableTitle">실시간 소득 판정표</span>
+              <span id="tableBasisBadge" class="pill basis-monthly">건강보험 보수월액</span>
+            </h3>
             <div id="incomeTableWrap"></div>
-            <p style="margin-top:6px;font-size:11px;color:#64748b;">
-              * 연봉 입력값 ÷ 12로 단순 환산합니다. 실제 심사는 사회보장정보시스템(건강보험 보수월액 우선) 공적자료로 판단합니다.<br>
-              * 공통 자산: 총자산 6억 6,200만 원 이하 / 자동차 4,542만 원 이하 (2023.3.28. 이후 출생자녀·태아 시 가산)
+            <div class="notice-box">
+              <strong>상시근로자 소득 반영 우선순위 (제52차 p.59 · 제9차 p.43):</strong>
+              <ol>
+                <li><strong>국민건강보험공단 자료 (건강보험 보수월액)</strong> ← 직장인 최우선 기준</li>
+                <li>근로복지공단 자료 (고용·산재보험 월평균보수)</li>
+                <li>국민연금공단 자료 (표준보수월액)</li>
+                <li>한국장애인고용공단 자료</li>
+                <li>국세청 자료 (종합소득·근로소득)</li>
+              </ol>
+              <div style="margin-top:5px;">
+                • <strong>조회 시점 기준 적용(소명 변경 불가):</strong> 공고일(2026.12.21.)이 아니라 조회 시점 자료로 판단합니다.<br>
+                  &nbsp;&nbsp;- 제9차 미리내집: 소득 <strong>2027년 2월</strong> / 자산 <strong>2026년 10월</strong> (공고문 예시)<br>
+                  &nbsp;&nbsp;- 제52차 장기전세: 소득 <strong>2027년 3월</strong> / 자산 <strong>2026년 11월</strong> (공고문 예시)<br>
+                • <strong>원천징수(연봉)와 차이:</strong> 건강보험 보수월액은 식대 등 비과세 제외·보수총액 정산 시점(통상 4월) 반영으로 연봉÷12와 다를 수 있으니 <strong>The건강보험 앱/홈페이지</strong>에서 직접 확인하세요.<br>
+                • <strong>맞벌이·가산 규칙:</strong> 실업급여(공적이전소득)는 맞벌이 불인정. 출생자녀 소득 가산은 <strong>제52차 외벌이/건설형1·2순위만 적용</strong>되며 맞벌이 기준 및 제9차 소득 기준에는 중복 적용되지 않습니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="report-box">
+            <h3>
+              <span>총자산 · 자동차 자가진단 (공통 기준)</span>
+              <span id="assetLimitPill" class="pill">자산 6.62억 · 차 4,542만</span>
+            </h3>
+            <div class="asset-grid">
+              <div class="asset-field">
+                <label for="totalAssetInput">내 총자산 순액 (만원)</label>
+                <input type="number" id="totalAssetInput" min="0" step="100" placeholder="예: 25000" />
+              </div>
+              <div class="asset-field">
+                <label for="maxCarInput">최고 차량가액 (만원)</label>
+                <input type="number" id="maxCarInput" min="0" step="50" placeholder="예: 2200" />
+              </div>
+            </div>
+            <div class="asset-result" id="assetResultBox"></div>
+            <p style="margin-top:5px;font-size:10.5px;color:#64748b;line-height:1.45;">
+              * 총자산 = 부동산 + 자동차 + 일반자산(현 전세보증금 등) + 금융자산 − 인정부채<br>
+              * <strong>부채 불인정:</strong> 마이너스통장대출, 카드론, 신용카드 연체대금, 개인 간 거래<br>
+              * <strong>자동차:</strong> 비영업용 승용차 기준, 2대 이상 보유 시 합산하지 않고 <strong>개별 최고 가액</strong> 적용 (저공해차 보조금 차감)
             </p>
           </div>
 
@@ -608,12 +794,13 @@
               </thead>
               <tbody>
                 <tr><td>모집공고</td><td>2026.12.21(월)</td><td>2026.12.21(월)</td></tr>
-                <tr><td><strong>청약 접수</strong></td><td><strong>2027.1.4~1.6</strong></td><td><strong>1순위 1.14~1.15</strong></td></tr>
-                <tr><td>서류대상 발표</td><td>2027.2.15(월)</td><td>2027.2.17(수)</td></tr>
+                <tr><td><strong>청약 접수</strong></td><td><strong>2027.1.4~1.6</strong></td><td><strong>1순위 1.14~1.15</strong><br>2순위 1.18 / 3·4순위 1.19</td></tr>
+                <tr><td>서류대상 발표</td><td>2027.2.15(월) 17시</td><td>2027.2.17(수) 16시</td></tr>
                 <tr><td>서류제출(등기)</td><td>2027.2.22~2.24</td><td>2027.2.22~2.24</td></tr>
-                <tr><td>당첨자 발표</td><td>2027.5.31(월)</td><td>2027.7.16(금)</td></tr>
+                <tr><td>당첨자 발표</td><td>2027.5.31(월) 17시<br><span style="color:#6b7280;">(마곡16 동호수 6월)</span></td><td>2027.7.16(금) 16시</td></tr>
                 <tr><td>계약 체결</td><td>2027.6.30~7.2</td><td>2027.7.28~7.30</td></tr>
-                <tr><td>주택관리번호</td><td>2026000654</td><td>2026000659</td></tr>
+                <tr><td>예비자 유효</td><td>2028.5.30까지<br><span style="color:#6b7280;">(마곡16 동호수발표+1년)</span></td><td>2028.7.15까지<br>(발표일+12개월)</td></tr>
+                <tr><td>주택관리번호</td><td>85㎡이하 2026000654</td><td>85㎡이하 2026000659<br>85㎡초과 2026000658</td></tr>
               </tbody>
             </table>
           </div>
@@ -621,11 +808,11 @@
           <div class="report-box">
             <h3>접수 전 필수 체크리스트</h3>
             <ul>
-              <li>청약홈 <strong>청약통장 순위확인서</strong> 부부 각자 발급 (은행명 오기재 정정 불가)</li>
-              <li>정부24 <strong>주민등록초본(과거 주소 변동 전체)</strong> 확인 (최종 전입일 확인)</li>
-              <li>제9차는 <strong>부부 모두 2021.12.22. 이후 5년 연속 무주택</strong> 필수</li>
-              <li>제9차 계약금 10% 확보: 마곡16단지 84㎡ <strong>6,193만 원</strong> / 59㎡ <strong>4,836만 원</strong></li>
-              <li><strong>병행 지원 주의:</strong> 9차 계약(6.30~7.2)이 52차 발표(7.16)보다 먼저. 9차를 계약하면 52차에서 감점(최대 -6점) 가능성, 입주 전 해지 시 위약금. 접수 전 SH(1600-3456)에 확인</li>
+              <li>청약홈 <strong>청약통장 순위확인서</strong> 부부 각자 발급 (은행명 오기재 정정 불가, 12.22부터 발급)</li>
+              <li>정부24 <strong>주민등록초본(과거 주소 변동 전체)</strong> 확인 (서울시 최종 전입일 확인)</li>
+              <li>제9차는 <strong>혼인 7년 이내(2019.12.22~)</strong> 또는 예비신혼 + <strong>부부 모두 2021.12.22. 이후 5년 연속 무주택</strong> 필수</li>
+              <li>제9차 계약금 10% 확보: 마곡16단지 84㎡ <strong>6,193.2만 원</strong> / 59㎡ <strong>4,836만 원</strong></li>
+              <li>제9차·제52차 중복 접수는 가능하나 <strong>최종 중복 입주 불가</strong></li>
             </ul>
           </div>
         </div>
@@ -638,8 +825,10 @@
       <div class="legend">
         <span><i class="dot" style="background:#7c3aed;"></i>★ 제9차 신규(마곡16)</span>
         <span><i class="dot" style="background:#2563eb;"></i>84㎡ 적격</span>
-        <span><i class="dot" style="background:#16a34a;"></i>59㎡ 이하 적격</span>
-        <span><i class="dot" style="background:#9ca3af;"></i>소득초과(회색)</span>
+        <span><i class="dot" style="background:#0284c7;"></i>85㎡초과 적격</span>
+        <span><i class="dot" style="background:#16a34a;"></i>59㎡이하 적격</span>
+        <span><i class="dot" style="background:#d97706;"></i>52차 3·4순위</span>
+        <span><i class="dot" style="background:#9ca3af;"></i>소득초과</span>
       </div>
 
       <div class="map-controls" aria-label="지도 확대 축소 컨트롤">
@@ -656,9 +845,10 @@
       <div class="auth-error" id="authError">
         <div>
           <strong>네이버 지도 인증에 실패했습니다.</strong><br><br>
-          1. <code>index.html</code>의 <code>YOUR_CLIENT_ID</code>를 발급받은 Client ID로 교체했는지 확인하세요.<br>
-          2. NCP 콘솔의 <strong>Web 서비스 URL</strong>에 현재 브라우저 주소가 정확히 등록되어 있는지 확인하세요.<br>
-          3. 파일을 더블클릭(<code>file://</code>)이 아닌 Live Server나 GitHub Pages로 열어야 합니다.
+          1. HTML 상단의 <code>YOUR_CLIENT_ID</code>를 발급받은 NCP Maps Client ID로 교체했는지 확인하세요.<br>
+          2. NCP 콘솔의 <strong>Web 서비스 URL</strong>에 현재 브라우저 주소가 등록되어 있는지 확인하세요.<br>
+          3. 파일을 더블클릭(<code>file://</code>)이 아닌 Live Server나 GitHub Pages로 열어야 합니다.<br><br>
+          <span style="color:#374151;font-size:12px;">※ 왼쪽 단지 목록·소득 판정표·자산 자가진단은 지도 인증 없이도 정상 작동합니다.</span>
         </div>
       </div>
     </div>
@@ -669,69 +859,79 @@
       document.getElementById('authError').style.display = 'flex';
     };
 
-    // 2인 가구 소득 기준 (공고문 원 단위)
-    const INCOME_LIMITS = {
-      p9_small_single: 7039524,   // 제9차 60㎡ 이하 외벌이 120%
-      p9_small_dual: 10559286,    // 제9차 60㎡ 이하 맞벌이 180%
-      p9_small_prio_single: 5866270, // 우선배정 100%
-      p9_small_prio_dual: 8799405,   // 우선배정 150%
-      p9_large_single: 8799405,   // 제9차 60㎡ 초과 외벌이 150%
-      p9_large_dual: 11732540,    // 제9차 60㎡ 초과 맞벌이 200%
-      p9_large_prio_single: 7039524, // 우선배정 120%
-      p9_large_prio_dual: 10559286,  // 우선배정 180%
-
-      p52_small_buy_single: 6159584, // 제52차 60㎡ 이하 매입/3·4순위 외벌이 105%
-      p52_small_buy_dual: 8212778,   // 제52차 60㎡ 이하 매입/3·4순위 맞벌이 140%
-      p52_small_const_12: 4106389,   // 제52차 건설형 60㎡ 이하 1·2순위 70%
-      p52_large_single: 8799405,     // 제52차 60㎡ 초과 외벌이 150%
-      p52_large_dual: 11732540       // 제52차 60㎡ 초과 맞벌이 200%
+    // =========================================================================
+    // 1. 공고문 기준표 (제52차 p.8·25~26 / 제9차 p.14·17~18·22 원 단위 정확 반영)
+    // =========================================================================
+    const INCOME_TABLE = {
+      70:  { 1: 2669354, 2: 4106389, 3: 5717900, 4: 6161541, 5: 6528890, 6: 6934384 },
+      80:  { 2: 4693016, 3: 6534743, 4: 7041762, 5: 7461588, 6: 7925010 },
+      90:  { 3: 7351586, 4: 7921982, 5: 8394287, 6: 8915637 },
+      100: { 2: 5866270, 3: 8168429, 4: 8802202, 5: 9326985, 6: 9906263 }, // 6인: 공고표 5인까지 기재(추정)
+      105: { 1: 4004031, 2: 6159584, 3: 8576850, 4: 9242312, 5: 9793334, 6: 10401576 },
+      115: { 2: 6746211, 3: 9393693, 4: 10122532, 5: 10726033, 6: 11392202 },
+      120: { 2: 7039524, 3: 9802115, 4: 10562642, 5: 11192382, 6: 11887516 }, // 6인 추정
+      125: { 3: 10210536, 4: 11002753, 5: 11658731, 6: 12382829 },
+      140: { 2: 8212778, 3: 11435801, 4: 12323083, 5: 13057779, 6: 13868768 },
+      150: { 1: 5720045, 2: 8799405, 3: 12252644, 4: 13203303, 5: 13990478, 6: 14859395 },
+      160: { 2: 9386032, 3: 13069486, 4: 14083523, 5: 14923176, 6: 15850021 },
+      170: { 3: 13886329, 4: 14963743, 5: 15855875, 6: 16840647 },
+      180: { 2: 10559286, 3: 14703172, 4: 15843964, 5: 16788573, 6: 17831274 }, // 6인 추정
+      200: { 2: 11732540, 3: 16336858, 4: 17604404, 5: 18653970, 6: 19812526 }
     };
 
-    // 후보 단지 통합 데이터 (제9차 미리내집 + 제52차 일반)
+    const ASSET_LIMITS = {
+      none: { total: 66200, car: 4542, label: "기본" },
+      one:  { total: 72800, car: 4996, label: "① 23.3.28~ 자녀 1명" },
+      two:  { total: 79400, car: 5451, label: "②·③ 23.3.28~ 2명+ / 기존미성년" }
+    };
+
+    // =========================================================================
+    // 2. 강서·양천·영등포 후보 단지 전체 데이터 (제52차 p.15~21 / 제9차 p.8~12 대조 완료)
+    // =========================================================================
     const complexes = [
       {
         id: 1, name: "마곡 16단지 (신규)", district: "강서구", size: 84, isNew9: true,
-        supplyType: "건설형(SH)", year: "2028.02 예정", deposit: 61932,
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2028.02 예정", deposit: 61932,
         u9: 46, u9Prio: 18, u52: 0, p52Type: null,
         lat: 37.5554, lng: 126.8266,
-        pros: "신축, 2028.02 입주로 만기 일치, 30% 유예 시 4.33억대",
-        cons: "미준공 준공·대출 변수, 지하 일부 소화전 간섭, 원상복구 주의"
+        pros: "신축, 2028.02 입주로 만기 일치, 30% 유예 시 4.33억대, 우선배정 18호",
+        cons: "미준공 준공·대출 변수, 지하 소화전 일부 주차면 간섭, 시스템에어컨 퇴거 원상복구"
       },
       {
         id: 2, name: "마곡 16단지 (신규)", district: "강서구", size: 59, isNew9: true,
-        supplyType: "건설형(SH)", year: "2028.02 예정", deposit: 48360,
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2028.02 예정", deposit: 48360,
         u9: 134, u9Prio: 54, u52: 0, p52Type: null,
         lat: 37.5547, lng: 126.8278,
-        pros: "공급호수 최다(134호), 30% 유예 시 3.38억대, 신축",
-        cons: "84㎡ 대비 협소, 미준공 변수, 에어컨 퇴거 원상복구 주의"
+        pros: "공급호수 최다(134호·우선배정 54호), 30% 유예 시 3.38억대, 신축",
+        cons: "84㎡ 대비 협소, 미준공 변수, 시스템에어컨 퇴거 원상복구 주의"
       },
       {
         id: 3, name: "마곡 16단지 (신규)", district: "강서구", size: 51, isNew9: true,
-        supplyType: "건설형(SH)", year: "2028.02 예정", deposit: 42666,
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2028.02 예정", deposit: 42666,
         u9: 60, u9Prio: 24, u52: 0, p52Type: null,
         lat: 37.5541, lng: 126.8257,
-        pros: "30% 유예 시 2.98억대, 신축, 60호 공급",
-        cons: "신혼 2인 장기거주 시 면적 협소 우려"
+        pros: "30% 유예 시 2.98억대, 신축, 60호(우선배정 24호) 공급",
+        cons: "신혼 장기거주 시 면적 협소 우려"
       },
       {
         id: 4, name: "신마곡 벽산블루밍", district: "강서구", size: 84, isNew9: false,
-        supplyType: "매입형(서울시)", year: "2020.11", deposit: 47736,
+        supplyType: "매입형(서울시)", heating: "지역난방", year: "2020.11", deposit: 47736,
         u9: 1, u52: 1, p52Type: "buy",
         lat: 37.5714, lng: 126.8095,
-        pros: "재공급 84㎡ 중 가장 최근 준공(6년 차), 지역난방, 가성비 우수",
+        pros: "재공급 84㎡ 중 최다 신축(6년 차), 지역난방, 4억 후반 가성비",
         cons: "모집호수 각 1호로 경쟁 치열"
       },
       {
         id: 5, name: "마곡엠밸리 (통합 84㎡)", district: "강서구", size: 84, isNew9: false,
-        supplyType: "건설형(SH)", year: "2014~2016", deposit: 59904,
-        u9: 6, u9Note: "2·3·14단지", u52: 78, p52Type: "const",
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2014~2016", deposit: 59904,
+        u9: 6, u9Note: "9차: 2(3)·3(1)·14단지(2) 개별", u52: 78, u52Note: "+주거약자 2호", p52Type: "const",
         lat: 37.5602, lng: 126.8260,
-        pros: "제52차 최다 모집(78호), 마곡 인프라·지역난방",
-        cons: "2014/2016년식 무작위 통합배정, 보증금 약 6억"
+        pros: "제52차 최다 모집(일반 78호), 마곡 인프라·지역난방",
+        cons: "제52차는 1~8·10~12·14~15단지 무작위 통합배정, 보증금 약 6억"
       },
       {
         id: 6, name: "목동센트럴푸르지오", district: "양천구", size: 84, isNew9: false,
-        supplyType: "매입형(서울시)", year: "2015.06", deposit: 90480,
+        supplyType: "매입형(서울시)", heating: "지역난방", year: "2015.06", deposit: 90480,
         u9: 1, u52: 2, p52Type: "buy",
         lat: 37.5262, lng: 126.8745,
         pros: "목동 생활권·역세권 주상복합, 지역난방",
@@ -739,31 +939,39 @@
       },
       {
         id: 7, name: "강서한강자이", district: "강서구", size: 84, isNew9: false,
-        supplyType: "매입형(서울시)", year: "2013.09", deposit: 60996,
+        supplyType: "매입형(서울시)", heating: "개별난방", year: "2013.09", deposit: 60996,
         u9: 3, u52: 3, p52Type: "buy",
         lat: 37.5670, lng: 126.8471,
         pros: "한강 인접·브랜드 대단지(790세대)",
-        cons: "개별난방, 모집호수 3호로 소수"
+        cons: "개별난방, 모집호수 각 3호로 소수"
       },
       {
-        id: 8, name: "마곡푸르지오", district: "강서구", size: 84, isNew9: false,
-        supplyType: "매입형(SH)", year: "2008.06", deposit: 49296,
+        id: 8, name: "마곡푸르지오 (84㎡)", district: "강서구", size: 84, isNew9: false,
+        supplyType: "매입형(SH)", heating: "개별난방", year: "2008.06", deposit: 49296,
         u9: 1, u52: 1, p52Type: "buy",
         lat: 37.5687, lng: 126.8148,
         pros: "마곡 인근 4억 후반 84㎡, SH 소유",
-        cons: "18년 차 구축, 개별난방, 1호 모집"
+        cons: "18년 차 구축, 개별난방, 각 1호 모집"
       },
       {
-        id: 9, name: "신정이펜하우스 (1~4단지)", district: "양천구", size: 84, isNew9: false,
-        supplyType: "건설형(SH)", year: "2011.04~07", deposit: 37752,
-        u9: 0, u52: 17, p52Type: "const",
+        id: 24, name: "마곡푸르지오 (59㎡)", district: "강서구", size: 59, isNew9: false,
+        supplyType: "매입형(SH)", heating: "개별난방", year: "2008.06", deposit: 38376,
+        u9: 1, u52: 1, p52Type: "buy",
+        lat: 37.5683, lng: 126.8154,
+        pros: "마곡 생활권 3억 후반 59㎡, SH 소유",
+        cons: "18년 차 구축, 개별난방, 각 1호 모집"
+      },
+      {
+        id: 9, name: "신정이펜하우스 (1~4단지 84㎡)", district: "양천구", size: 84, isNew9: false,
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2011.04~07", deposit: 37752,
+        u9: 0, u52: 17, u52Note: "+주거약자 3호", p52Type: "const",
         lat: 37.5150, lng: 126.8265,
-        pros: "보증금 부담 최소(3.77억), 지역난방, 17호 모집",
+        pros: "84㎡ 최저 보증금(3.77억), 지역난방, 17호 모집",
         cons: "제9차 미모집, 지하철 접근성 보통, 15년 차"
       },
       {
         id: 10, name: "보람더하임", district: "강서구", size: 84, isNew9: false,
-        supplyType: "매입형(SH)", year: "2008.01", deposit: 51324,
+        supplyType: "매입형(SH)", heating: "개별난방", year: "2008.01", deposit: 51324,
         u9: 0, u52: 1, p52Type: "buy",
         lat: 37.5476, lng: 126.8744,
         pros: "등촌·염창 생활권, SH 소유",
@@ -771,7 +979,7 @@
       },
       {
         id: 11, name: "마곡수명산파크 3단지", district: "강서구", size: 84, isNew9: false,
-        supplyType: "건설형(SH)", year: "2007.09", deposit: 50934,
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2007.09", deposit: 50934,
         u9: 0, u52: 40, p52Type: "const",
         lat: 37.5522, lng: 126.8268,
         pros: "모집호수 40호로 넉넉, 마곡엠밸리 대비 약 9천 저렴",
@@ -779,71 +987,79 @@
       },
       {
         id: 12, name: "마곡엠밸리 17단지", district: "강서구", size: 59, isNew9: false,
-        supplyType: "건설형(SH)", year: "2020년대", deposit: 52650,
-        u9: 24, u52: 0, p52Type: null,
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2020년대", deposit: 52650,
+        u9: 24, u9Note: "+주거약자 10호", u52: 0, p52Type: null,
         lat: 37.5592, lng: 126.8312,
         pros: "제9차 일반 24호 넉넉, 지역난방, 마곡 핵심지",
         cons: "제52차 미모집, 59㎡ 대비 보증금 다소 높음"
       },
       {
         id: 13, name: "마곡엠밸리 9단지", district: "강서구", size: 59, isNew9: false,
-        supplyType: "건설형(SH)", year: "2021.02", deposit: 52962,
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2021.02", deposit: 52962,
         u9: 0, u52: 6, p52Type: "const",
         lat: 37.5588, lng: 126.8235,
         pros: "마곡엠밸리 중 신축급(5년 차), 지역난방",
-        cons: "제52차 건설형 59㎡(맞벌이 3순위·소득 821만 이하)"
+        cons: "제52차 건설형 59㎡(1·2순위 70% 이하 / 초과 시 3·4순위 마감 위험)"
       },
       {
         id: 14, name: "마곡엠밸리 (통합 59㎡)", district: "강서구", size: 59, isNew9: false,
-        supplyType: "건설형(SH)", year: "2014~2016", deposit: 49920,
-        u9: 20, u9Note: "3·8·10·12·14단지", u52: 81, p52Type: "const",
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2014~2016", deposit: 49920,
+        u9: 20, u9Note: "9차: 3(1)·8(2)·10(7)·12(5)·14단지(5)", u52: 81, u52Note: "+주거약자 7호", p52Type: "const",
         lat: 37.5620, lng: 126.8290,
-        pros: "제9차 20호 · 제52차 81호 대규모 모집",
-        cons: "제52차는 맞벌이 3순위(821만 이하) 마감 위험"
+        pros: "제9차 20호 · 제52차 81호 대규모 모집, 지역난방",
+        cons: "제52차 건설형 59㎡는 70% 초과 시 3·4순위 마감 위험"
       },
       {
         id: 15, name: "마곡힐스테이트", district: "강서구", size: 59, isNew9: false,
-        supplyType: "매입형(서울시)", year: "2015", deposit: 51090,
+        supplyType: "매입형(서울시)", heating: "지역난방", year: "2015", deposit: 51090,
         u9: 1, u52: 1, p52Type: "buy",
         lat: 37.5592, lng: 126.8350,
-        pros: "마곡 생활권, 지역난방",
-        cons: "각 1호 소수 모집, 제52차 맞벌이 821만 이하"
+        pros: "마곡 생활권, 지역난방, 매입형(52차 1순위 105%/맞벌이140%)",
+        cons: "각 1호 소수 모집"
       },
       {
         id: 16, name: "강서센트레빌", district: "강서구", size: 59, isNew9: false,
-        supplyType: "매입형(SH)", year: "2010", deposit: 34944,
+        supplyType: "매입형(SH)", heating: "개별난방", year: "2010", deposit: 34944,
         u9: 1, u52: 1, p52Type: "buy",
         lat: 37.5720, lng: 126.8122,
-        pros: "3억 중반 저렴한 보증금",
+        pros: "3억 중반 저렴한 보증금, SH 소유",
         cons: "16년 차 구축, 개별난방, 각 1호"
       },
       {
         id: 17, name: "목동센트럴푸르지오 (57㎡)", district: "양천구", size: 57, isNew9: false,
-        supplyType: "매입형(서울시)", year: "2015.06", deposit: 60762,
+        supplyType: "매입형(서울시)", heating: "지역난방", year: "2015.06", deposit: 60762,
         u9: 4, u52: 5, p52Type: "buy",
         lat: 37.5256, lng: 126.8758,
         pros: "목동 역세권·지역난방, 모집호수 4~5호",
         cons: "57㎡ 대비 보증금 6억대 높음"
       },
       {
-        id: 18, name: "신정숲속마을", district: "양천구", size: 59, isNew9: false,
-        supplyType: "건설형(SH)", year: "2010", deposit: 31044,
+        id: 18, name: "신정숲속마을 (59㎡)", district: "양천구", size: 59, isNew9: false,
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2010", deposit: 31044,
         u9: 0, u52: 8, p52Type: "const",
         lat: 37.5180, lng: 126.8375,
         pros: "3억 초반 저렴한 보증금, 지역난방",
-        cons: "제9차 미모집, 제52차 맞벌이 3순위(마감 위험)"
+        cons: "제9차 미모집, 제52차 건설형 59㎡(70% 초과 시 3·4순위)"
+      },
+      {
+        id: 25, name: "신정숲속마을 (49㎡)", district: "양천구", size: 49, isNew9: false,
+        supplyType: "건설형(SH)", heating: "지역난방", year: "2010", deposit: 24414,
+        u9: 0, u52: 5, p52Type: "const",
+        lat: 37.5174, lng: 126.8384,
+        pros: "보증금 2.44억 최저가, 지역난방",
+        cons: "49㎡ 소형, 제9차 미모집, 제52차 건설형(70% 초과 시 3·4순위)"
       },
       {
         id: 19, name: "신길 AK 푸르지오", district: "영등포구", size: 49, isNew9: false,
-        supplyType: "매입형(서울시)", year: "2024.07", deposit: 39858,
+        supplyType: "매입형(서울시)", heating: "개별난방", year: "2024.07", deposit: 39858,
         u9: 2, u52: 2, p52Type: "buy",
         lat: 37.5015, lng: 126.9125,
-        pros: "재공급 중 가장 최근 준공(2년 차), 3억 후반",
-        cons: "49㎡ 소형, 제52차는 강서구 거주자 2순위"
+        pros: "재공급 중 최다 신축(2년 차), 3억 후반",
+        cons: "49㎡ 소형, 제52차 50㎡미만 거주지순위(영등포 1순위 · 강서/양천 2순위)"
       },
       {
         id: 20, name: "양천롯데캐슬", district: "양천구", size: 59, isNew9: false,
-        supplyType: "매입형(서울시)", year: "2008", deposit: 30342,
+        supplyType: "매입형(서울시)", heating: "개별난방", year: "2008", deposit: 30342,
         u9: 2, u52: 2, p52Type: "buy",
         lat: 37.5270, lng: 126.8685,
         pros: "3억 초반 가성비, 양천구 입지",
@@ -851,15 +1067,15 @@
       },
       {
         id: 21, name: "수명산롯데캐슬", district: "양천구", size: 59, isNew9: false,
-        supplyType: "매입형(SH)", year: "2009", deposit: 29172,
+        supplyType: "매입형(SH)", heating: "개별난방", year: "2009", deposit: 29172,
         u9: 1, u52: 1, p52Type: "buy",
         lat: 37.5415, lng: 126.8315,
-        pros: "보증금 2억 후반 최저가 수준",
+        pros: "59㎡ 보증금 2억 후반 최저가 수준, SH 소유",
         cons: "17년 차, 개별난방, 각 1호"
       },
       {
         id: 22, name: "문래동모아미래도", district: "영등포구", size: 59, isNew9: false,
-        supplyType: "매입형(서울시)", year: "2013", deposit: 43446,
+        supplyType: "매입형(서울시)", heating: "개별난방", year: "2013", deposit: 43446,
         u9: 0, u52: 1, p52Type: "buy",
         lat: 37.5210, lng: 126.8902,
         pros: "문래·영등포 생활권",
@@ -867,61 +1083,218 @@
       },
       {
         id: 23, name: "보라매신동아파밀리에", district: "영등포구", size: 59, isNew9: false,
-        supplyType: "매입형(서울시)", year: "2012", deposit: 36270,
+        supplyType: "매입형(서울시)", heating: "개별난방", year: "2012", deposit: 36270,
         u9: 1, u52: 1, p52Type: "buy",
         lat: 37.4930, lng: 126.9065,
         pros: "3억 중반 보증금, 영등포·보라매 생활권",
         cons: "각 1호, 개별난방"
+      },
+      {
+        id: 26, name: "마곡엠밸리 2·14단지 (114㎡)", district: "강서구", size: 114, isNew9: false,
+        supplyType: "서울리츠3호", heating: "지역난방", year: "최초입주 2014", deposit: 65676,
+        u9: 0, u52: 2, p52Type: "reit",
+        lat: 37.5633, lng: 126.8212,
+        pros: "114㎡ 대형 평형, 보증금 6.56억 가성비, 지역난방",
+        cons: "85㎡초과(예치금 1,000만·2년), 서울리츠3호 임대의무 20년(2034 만료) 주의"
+      },
+      {
+        id: 27, name: "신정이펜하우스 1~4단지 (114㎡)", district: "양천구", size: 114, isNew9: false,
+        supplyType: "서울리츠3호", heating: "지역난방", year: "최초입주 2011", deposit: 51012,
+        u9: 0, u52: 8, p52Type: "reit",
+        lat: 37.5138, lng: 126.8278,
+        pros: "114㎡ 대형 5.10억 초가성비, 8호 모집, 지역난방",
+        cons: "85㎡초과(예치금 1,000만·2년), 서울리츠3호 임대의무 20년(2031 만료) 주의"
+      },
+      {
+        id: 28, name: "목동센트럴푸르지오 (110㎡)", district: "양천구", size: 110, isNew9: false,
+        supplyType: "매입형(서울시)", heating: "지역난방", year: "2015.06", deposit: 116220,
+        u9: 0, u52: 1, p52Type: "buy",
+        lat: 37.5268, lng: 126.8739,
+        pros: "목동 역세권 110㎡ 대형, 지역난방",
+        cons: "보증금 11.62억 초고가, 85㎡초과(예치금 1,000만·2년), 1호"
       }
     ];
 
+    // =========================================================================
+    // 3. 상태 및 localStorage 영구 저장 (모드별 독립 데이터 유지)
+    // =========================================================================
+    const STORAGE_KEY = "sh_report_state_v2";
+    const DEFAULT_SAVED = {
+      incomeMode: "monthly",       // "monthly" (건강보험 보수월액 원) | "annual" (원천징수 연봉 만원)
+      monthly: { my: 4080000, spouse: 4580000 },
+      annual:  { my: 4900, spouse: 5500 },
+      otherMonthly: 0,             // 기타 합산 월소득(원)
+      householdSize: 2,            // 1~6인
+      childBonus: "none",          // "none" | "one" | "two"
+      defer30: true,
+      hideIneligible: false,
+      totalAssetMan: "",
+      maxCarMan: ""
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_SAVED));
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_SAVED,
+          ...parsed,
+          monthly: { ...DEFAULT_SAVED.monthly, ...(parsed.monthly || {}) },
+          annual:  { ...DEFAULT_SAVED.annual,  ...(parsed.annual  || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_SAVED));
+      }
+    }
+
+    const saved = loadSavedState();
     let state = {
+      ...saved,
       program: "ALL",
       district: "ALL",
       size: "ALL",
-      maxDeposit: 95000,
-      hideIneligible: false,
-      defer30: true,
-      myAnnual: 4900,
-      spouseAnnual: 5500,
+      maxDeposit: 120000,
       selectedId: null,
       pinMode: false,
       myPin: JSON.parse(localStorage.getItem("sh_my_pin") || "null")
     };
 
-    function getIncomeInfo() {
-      const totalAnnual = Math.max(0, state.myAnnual) + Math.max(0, state.spouseAnnual);
-      const monthlyWon = Math.round((totalAnnual * 10000) / 12);
-      const isDual = state.myAnnual > 0 && state.spouseAnnual > 0;
-      return { totalAnnual, monthlyWon, isDual };
+    let saveFlashTimer = null;
+    function persistState() {
+      const payload = {
+        incomeMode: state.incomeMode,
+        monthly: state.monthly,
+        annual: state.annual,
+        otherMonthly: state.otherMonthly,
+        householdSize: state.householdSize,
+        childBonus: state.childBonus,
+        defer30: state.defer30,
+        hideIneligible: state.hideIneligible,
+        totalAssetMan: state.totalAssetMan,
+        maxCarMan: state.maxCarMan
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        const el = document.getElementById("saveStatus");
+        if (el) {
+          el.textContent = "저장 완료";
+          el.classList.add("flash");
+          clearTimeout(saveFlashTimer);
+          saveFlashTimer = setTimeout(() => {
+            el.classList.remove("flash");
+            el.textContent = "자동 저장됨";
+          }, 900);
+        }
+      } catch (e) {}
     }
 
-    // 단지별 소득 적격 여부 계산 (선택된 공고 필터 기준)
+    // =========================================================================
+    // 4. 공고문 기준 소득·자산 판정 엔진
+    // =========================================================================
+    function getIncomeInfo() {
+      const hh = Number(state.householdSize) || 2;
+      const isMonthly = state.incomeMode === "monthly";
+      const myRaw = Math.max(0, Number(isMonthly ? state.monthly.my : state.annual.my) || 0);
+      const spRaw = hh === 1 ? 0 : Math.max(0, Number(isMonthly ? state.monthly.spouse : state.annual.spouse) || 0);
+      const otherWon = Math.max(0, Number(state.otherMonthly) || 0);
+
+      const myMonthWon = isMonthly ? myRaw : Math.round((myRaw * 10000) / 12);
+      const spMonthWon = isMonthly ? spRaw : Math.round((spRaw * 10000) / 12);
+      const monthlyWon = myMonthWon + spMonthWon + otherWon;
+      const isDual = hh >= 2 && myRaw > 0 && spRaw > 0;
+      const annualTotalMan = isMonthly
+        ? Math.round((monthlyWon * 12) / 10000)
+        : (myRaw + spRaw + Math.round((otherWon * 12) / 10000));
+
+      return { hh, isMonthly, myRaw, spRaw, otherWon, myMonthWon, spMonthWon, monthlyWon, isDual, annualTotalMan };
+    }
+
+    function lookupLimit(pct, hh) {
+      const row = INCOME_TABLE[pct];
+      if (!row) return null;
+      return row[hh] ?? null;
+    }
+
+    // 공고문 기준별 월소득 한도 계산
+    function getLimitsForHousehold(hh, isDual, childBonus) {
+      // 출생자녀 가산은 제52차 비맞벌이(및 건설형 1·2순위)에만 적용.
+      // 단, 2인 가구 표에는 ②·③(90/125/170%) 구간이 없으므로(3인 이상부터 존재) 1단계(①)로 안전 보정
+      let bonusStep = 0;
+      if (childBonus === "one") bonusStep = hh >= 2 ? 1 : 0;
+      else if (childBonus === "two") bonusStep = hh >= 3 ? 2 : (hh === 2 ? 1 : 0);
+
+      // 제9차 미리내집 (2인 이상 신혼부부 전용, 출생자녀 소득가산 없음!)
+      const can9 = hh >= 2;
+      const p9SmallPct = isDual ? 180 : 120;
+      const p9SmallPrioPct = isDual ? 150 : 100;
+      const p9LargePct = isDual ? 200 : 150;
+      const p9LargePrioPct = isDual ? 180 : 120;
+
+      // 제52차 장기전세
+      // 60㎡ 이하 건설형 1·2순위: 맞벌이 완화 없음! 출생자녀 가산만 적용 (70 / 80 / 90%)
+      const p52Const12Pct = bonusStep === 2 ? 90 : (bonusStep === 1 ? 80 : 70);
+      // 60㎡ 이하 건설형 3·4순위 & 매입형: 맞벌이 140% (출생자녀 중복불가) / 외벌이 105 / 115 / 125%
+      const p52SmallPct = isDual ? 140 : (bonusStep === 2 ? 125 : (bonusStep === 1 ? 115 : 105));
+      // 60㎡ 초과: 맞벌이 200% (출생자녀 중복불가) / 외벌이 150 / 160 / 170%
+      const p52LargePct = isDual ? 200 : (bonusStep === 2 ? 170 : (bonusStep === 1 ? 160 : 150));
+
+      return {
+        can9,
+        bonusStep,
+        p9SmallPct,      p9Small:      can9 ? lookupLimit(p9SmallPct, hh) : 0,
+        p9SmallPrioPct,  p9SmallPrio:  can9 ? lookupLimit(p9SmallPrioPct, hh) : 0,
+        p9LargePct,      p9Large:      can9 ? lookupLimit(p9LargePct, hh) : 0,
+        p9LargePrioPct,  p9LargePrio:  can9 ? lookupLimit(p9LargePrioPct, hh) : 0,
+        p52Const12Pct,   p52Const12:   lookupLimit(p52Const12Pct, hh),
+        p52SmallPct,     p52Small:     lookupLimit(p52SmallPct, hh),
+        p52LargePct,     p52Large:     lookupLimit(p52LargePct, hh)
+      };
+    }
+
     function checkEligibility(c) {
-      const { monthlyWon, isDual } = getIncomeInfo();
+      const info = getIncomeInfo();
+      const lim = getLimitsForHousehold(info.hh, info.isDual, state.childBonus);
       const isLarge = c.size > 60;
 
-      const limit9 = isLarge
-        ? (isDual ? INCOME_LIMITS.p9_large_dual : INCOME_LIMITS.p9_large_single)
-        : (isDual ? INCOME_LIMITS.p9_small_dual : INCOME_LIMITS.p9_small_single);
-      const limit9Prio = isLarge
-        ? (isDual ? INCOME_LIMITS.p9_large_prio_dual : INCOME_LIMITS.p9_large_prio_single)
-        : (isDual ? INCOME_LIMITS.p9_small_prio_dual : INCOME_LIMITS.p9_small_prio_single);
+      // 제9차 판정
+      const limit9 = isLarge ? lim.p9Large : lim.p9Small;
+      const limit9Prio = isLarge ? lim.p9LargePrio : lim.p9SmallPrio;
+      const ok9 = lim.can9 && c.u9 > 0 && info.monthlyWon <= limit9;
+      const ok9Prio = lim.can9 && c.u9 > 0 && c.isNew9 && info.monthlyWon <= limit9Prio;
 
-      const ok9 = c.u9 > 0 && monthlyWon <= limit9;
-      const ok9Prio = c.u9 > 0 && c.isNew9 && monthlyWon <= limit9Prio;
+      // 제52차 판정 (건설형 60㎡ 이하는 1·2순위와 3·4순위 구분!)
+      let ok52 = false;
+      let p52Tier = null; // "12" | "34" | "buy" | "large" | null
+      let limit52 = isLarge ? lim.p52Large : lim.p52Small;
 
-      const limit52 = isLarge
-        ? (isDual ? INCOME_LIMITS.p52_large_dual : INCOME_LIMITS.p52_large_single)
-        : (isDual ? INCOME_LIMITS.p52_small_buy_dual : INCOME_LIMITS.p52_small_buy_single);
-      const ok52 = c.u52 > 0 && monthlyWon <= limit52;
+      if (c.u52 > 0) {
+        if (isLarge) {
+          ok52 = info.monthlyWon <= lim.p52Large;
+          if (ok52) p52Tier = "large";
+        } else if (c.p52Type === "const") {
+          if (info.monthlyWon <= lim.p52Const12) {
+            ok52 = true;
+            p52Tier = "12";
+          } else if (info.monthlyWon <= lim.p52Small) {
+            ok52 = true;
+            p52Tier = "34";
+          }
+        } else {
+          ok52 = info.monthlyWon <= lim.p52Small;
+          if (ok52) p52Tier = "buy";
+        }
+      }
 
       let eligible = false;
       if (state.program === "9") eligible = ok9;
       else if (state.program === "52") eligible = ok52;
       else eligible = ok9 || ok52;
 
-      return { eligible, ok9, ok9Prio, ok52, limit9, limit52, monthlyWon, isDual };
+      const isOnly52Tier34 = (state.program === "52" && p52Tier === "34") ||
+                             (state.program === "ALL" && !ok9 && p52Tier === "34");
+
+      return { eligible, ok9, ok9Prio, ok52, p52Tier, isOnly52Tier34, limit9, limit52, lim, info };
     }
 
     function formatManwon(v) {
@@ -931,12 +1304,14 @@
       return man > 0 ? `${eok}억 ${man.toLocaleString()}만` : `${eok}억`;
     }
 
-    function applyDefer(c) {
-      return state.defer30 && c.u9 > 0 && (state.program === "9" || (state.program === "ALL" && c.u52 === 0));
+    function formatWonShort(won) {
+      if (!won || won <= 0) return "0원";
+      const man = Math.round(won / 10000);
+      return `약 ${man.toLocaleString()}만`;
     }
 
     function effectiveDeposit(c) {
-      if (applyDefer(c)) {
+      if (state.defer30 && c.u9 > 0 && state.program !== "52") {
         return Math.round(c.deposit * 0.7);
       }
       return c.deposit;
@@ -952,31 +1327,54 @@
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    // 지도 초기화
-    const map = new naver.maps.Map('map', {
-      center: new naver.maps.LatLng(37.542, 126.850),
-      zoom: 12,
-      minZoom: 8,
-      maxZoom: 20,
-      scrollWheel: true,
-      keyboardShortcuts: true,
-      zoomControl: false
-    });
-
-    const zoomLevelText = document.getElementById("zoomLevelText");
-    function updateZoomLabel() { zoomLevelText.textContent = map.getZoom(); }
-    naver.maps.Event.addListener(map, 'zoom_changed', updateZoomLabel);
-    updateZoomLabel();
-
-    function zoomIn() { map.setZoom(Math.min(map.getZoom() + 1, 20), true); }
-    function zoomOut() { map.setZoom(Math.max(map.getZoom() - 1, 8), true); }
-
+    // =========================================================================
+    // 5. 지도 초기화 (SDK 미로드 시에도 안전하게 동작)
+    // =========================================================================
+    const hasNaver = typeof naver !== "undefined" && naver.maps;
+    let map = null;
+    let infoWindow = null;
     const markers = new Map();
-    const infoWindow = new naver.maps.InfoWindow({ borderWidth: 1, borderColor: "#cbd5e1", backgroundColor: "#fff" });
     let myPinMarker = null;
     let distLine = null;
 
+    if (hasNaver) {
+      map = new naver.maps.Map('map', {
+        center: new naver.maps.LatLng(37.542, 126.850),
+        zoom: 12,
+        minZoom: 8,
+        maxZoom: 20,
+        scrollWheel: true,
+        keyboardShortcuts: true,
+        zoomControl: false
+      });
+      infoWindow = new naver.maps.InfoWindow({
+        borderWidth: 1,
+        borderColor: "#cbd5e1",
+        backgroundColor: "#fff"
+      });
+
+      const zoomLevelText = document.getElementById("zoomLevelText");
+      const updateZoomLabel = () => { zoomLevelText.textContent = map.getZoom(); };
+      naver.maps.Event.addListener(map, 'zoom_changed', updateZoomLabel);
+      updateZoomLabel();
+
+      naver.maps.Event.addListener(map, 'click', (e) => {
+        if (!state.pinMode) return;
+        state.myPin = { lat: e.coord.lat(), lng: e.coord.lng() };
+        localStorage.setItem("sh_my_pin", JSON.stringify(state.myPin));
+        setPinMode(false);
+        updateMyPinMarker();
+        render();
+      });
+    } else {
+      document.getElementById('authError').style.display = 'flex';
+    }
+
+    function zoomIn() { if (map) map.setZoom(Math.min(map.getZoom() + 1, 20), true); }
+    function zoomOut() { if (map) map.setZoom(Math.max(map.getZoom() - 1, 8), true); }
+
     function updateMyPinMarker() {
+      if (!map) return;
       if (myPinMarker) { myPinMarker.setMap(null); myPinMarker = null; }
       if (!state.myPin) return;
       myPinMarker = new naver.maps.Marker({
@@ -997,6 +1395,7 @@
     }
 
     function drawDistanceLine(target) {
+      if (!map) return;
       if (distLine) { distLine.setMap(null); distLine = null; }
       if (!state.myPin || !target) return;
       distLine = new naver.maps.Polyline({
@@ -1017,41 +1416,46 @@
       const el = checkEligibility(c);
       const deferVal = Math.round(c.deposit * 0.3);
       const monthInt = Math.round((deferVal * 0.0273) / 12);
-      const depLine = applyDefer(c)
+      const depLine = (state.defer30 && c.u9 > 0 && state.program !== "52")
         ? `원 보증금 ${formatManwon(c.deposit)} → <strong>유예 반영 ${formatManwon(c.deposit - deferVal)}</strong><br><span style="color:#6d28d9;">(30% ${formatManwon(deferVal)} 유예 · 월 이자 약 ${monthInt}만)</span>`
-        : `보증금: <strong>${formatManwon(c.deposit)}원</strong>${state.defer30 && c.u9 > 0 && state.program === "ALL" ? `<br><span style="color:#6d28d9;">9차로 신청하면 유예 후 ${formatManwon(c.deposit - deferVal)}</span>` : ""}`;
+        : `보증금: <strong>${formatManwon(c.deposit)}원</strong>`;
 
-      const statusBadge = el.eligible
-        ? `<span style="color:#166534;font-weight:700;">● 소득 적격</span>`
-        : `<span style="color:#b91c1c;font-weight:700;">● 소득 초과 (회색 표시)</span>`;
+      let statusBadge = `<span style="color:#b91c1c;font-weight:700;">● 소득 초과</span>`;
+      if (el.isOnly52Tier34) {
+        statusBadge = `<span style="color:#b45309;font-weight:700;">● 52차 3·4순위 (후순위 마감 주의)</span>`;
+      } else if (el.eligible) {
+        statusBadge = `<span style="color:#166534;font-weight:700;">● 소득 적격</span>`;
+      }
 
       const distText = state.myPin
         ? `<br><strong style="color:#d97706;">내 관심 핀 직선거리: ${haversineKm(state.myPin.lat, state.myPin.lng, c.lat, c.lng).toFixed(2)} km</strong>`
         : "";
 
-      infoWindow.setContent(`
-        <div class="info-box">
-          <h4>${c.isNew9 ? "★ " : ""}${c.name} (${c.size}㎡)</h4>
-          <div>${statusBadge} · ${c.district} · ${c.year}</div>
-          <div style="margin-top:3px;">제9차(미리내집): <strong>${c.u9 > 0 ? c.u9 + "호" : "미모집"}</strong> / 제52차(일반): <strong>${c.u52 > 0 ? c.u52 + "호" : "미모집"}</strong></div>
-          <div style="margin-top:3px;">${depLine}${distText}</div>
-          <div style="margin-top:5px;font-size:11px;color:#374151;border-top:1px dashed #e5e7eb;padding-top:4px;">
-            <strong style="color:#166534;">장점:</strong> ${c.pros}<br>
-            <strong style="color:#b45309;">유의:</strong> ${c.cons}
+      if (map && infoWindow) {
+        infoWindow.setContent(`
+          <div class="info-box">
+            <h4>${c.isNew9 ? "★ " : ""}${c.name} (${c.size}㎡)</h4>
+            <div>${statusBadge} · ${c.district} · ${c.heating} · ${c.year}</div>
+            <div style="margin-top:3px;">제9차(미리내집): <strong>${c.u9 > 0 ? c.u9 + "호" : "미모집"}</strong> / 제52차(일반): <strong>${c.u52 > 0 ? c.u52 + "호" : "미모집"}</strong></div>
+            <div style="margin-top:3px;">${depLine}${distText}</div>
+            <div style="margin-top:5px;font-size:11px;color:#374151;border-top:1px dashed #e5e7eb;padding-top:4px;">
+              <strong style="color:#166534;">장점:</strong> ${c.pros}<br>
+              <strong style="color:#b45309;">유의:</strong> ${c.cons}
+            </div>
+            <a href="https://map.naver.com/p/search/${encodeURIComponent(c.district + ' ' + c.name.split('(')[0])}" target="_blank" rel="noopener">네이버 지도에서 자세히 보기 →</a>
           </div>
-          <a href="https://map.naver.com/p/search/${encodeURIComponent(c.district + ' ' + c.name.split('(')[0])}" target="_blank" rel="noopener">네이버 지도에서 자세히 보기 →</a>
-        </div>
-      `);
-      const m = markers.get(c.id);
-      if (m) {
-        m.setMap(map);
-        infoWindow.open(map, m);
+        `);
+        const m = markers.get(c.id);
+        if (m) {
+          m.setMap(map);
+          infoWindow.open(map, m);
+        }
+        if (pan) {
+          map.panTo(new naver.maps.LatLng(c.lat, c.lng));
+          if (map.getZoom() < 14) map.setZoom(14, true);
+        }
+        drawDistanceLine(c);
       }
-      if (pan) {
-        map.panTo(new naver.maps.LatLng(c.lat, c.lng));
-        if (map.getZoom() < 14) map.setZoom(14, true);
-      }
-      drawDistanceLine(c);
       renderListOnly();
     }
 
@@ -1061,51 +1465,199 @@
         if (state.program === "52" && c.u52 <= 0) return false;
         if (state.district !== "ALL" && c.district !== state.district) return false;
         if (state.size === "84" && c.size !== 84) return false;
-        if (state.size === "SMALL" && c.size > 59) return false;
+        if (state.size === "SMALL" && c.size > 60) return false;
+        if (state.size === "OVER85" && c.size <= 85) return false;
         if (effectiveDeposit(c) > state.maxDeposit) return false;
         if (state.hideIneligible && !checkEligibility(c).eligible) return false;
         return true;
       });
     }
 
+    // =========================================================================
+    // 6. 입력창 모드 동기화 & 소득/자산 판정 UI 렌더링
+    // =========================================================================
+    function syncInputsFromState() {
+      const isMonthly = state.incomeMode === "monthly";
+      document.querySelectorAll('input[name="incomeMode"]').forEach(r => {
+        r.checked = r.value === state.incomeMode;
+      });
+
+      const myInput = document.getElementById("myIncome");
+      const spInput = document.getElementById("spouseIncome");
+      const myLabel = document.getElementById("myIncomeLabel");
+      const spLabel = document.getElementById("spouseIncomeLabel");
+      const copyBtn = document.getElementById("copyOtherModeBtn");
+
+      if (isMonthly) {
+        myLabel.textContent = "본인 보수월액(원)";
+        spLabel.textContent = "배우자 보수월액(원)";
+        myInput.step = "10000";
+        spInput.step = "10000";
+        myInput.classList.remove("unit-annual");
+        spInput.classList.remove("unit-annual");
+        myInput.value = state.monthly.my;
+        spInput.value = state.monthly.spouse;
+        copyBtn.textContent = "연봉÷12 복사";
+        copyBtn.title = "연봉 모드에 저장된 값을 ÷12 환산해 보수월액 칸으로 복사합니다";
+      } else {
+        myLabel.textContent = "본인 연봉(만원)";
+        spLabel.textContent = "배우자 연봉(만원)";
+        myInput.step = "100";
+        spInput.step = "100";
+        myInput.classList.add("unit-annual");
+        spInput.classList.add("unit-annual");
+        myInput.value = state.annual.my;
+        spInput.value = state.annual.spouse;
+        copyBtn.textContent = "보수월액×12 복사";
+        copyBtn.title = "건강보험 보수월액 모드에 저장된 값을 ×12 환산해 연봉 칸으로 복사합니다";
+      }
+
+      document.getElementById("otherMonthly").value = state.otherMonthly;
+      document.getElementById("householdSize").value = String(state.householdSize);
+      document.getElementById("childBonus").value = state.childBonus;
+      document.getElementById("deferToggle").checked = state.defer30;
+      document.getElementById("hideIneligible").checked = state.hideIneligible;
+      document.getElementById("totalAssetInput").value = state.totalAssetMan;
+      document.getElementById("maxCarInput").value = state.maxCarMan;
+      document.getElementById("spouseGroup").style.opacity = state.householdSize === 1 ? "0.45" : "1";
+      spInput.disabled = state.householdSize === 1;
+    }
+
     function updateIncomeUI() {
-      const { totalAnnual, monthlyWon, isDual } = getIncomeInfo();
+      const info = getIncomeInfo();
+      const lim = getLimitsForHousehold(info.hh, info.isDual, state.childBonus);
+      const assetLim = ASSET_LIMITS[state.childBonus] || ASSET_LIMITS.none;
+
+      // 입력칸 옆 단위 힌트
+      document.getElementById("myIncomeHint").textContent = info.isMonthly
+        ? `(${formatWonShort(info.myMonthWon)})`
+        : `(월 ${formatWonShort(info.myMonthWon)})`;
+      document.getElementById("spouseIncomeHint").textContent = info.hh === 1
+        ? "(1인가구)"
+        : (info.isMonthly ? `(${formatWonShort(info.spMonthWon)})` : `(월 ${formatWonShort(info.spMonthWon)})`);
+
+      // 상단 요약 바
       const summary = document.getElementById("incomeSummary");
+      const modePill = info.isMonthly
+        ? `<span class="pill basis-monthly">보수월액 직접 판정</span>`
+        : `<span class="pill basis-annual">연봉÷12 참고 판정</span>`;
+      const dualPill = info.hh === 1
+        ? `<span class="pill single">1인 가구</span>`
+        : `<span class="pill ${info.isDual ? 'dual' : 'single'}">${info.isDual ? '맞벌이' : '외벌이'}</span>`;
+
       summary.innerHTML = `
-        <span class="pill ${isDual ? 'dual' : 'single'}">${isDual ? '맞벌이' : '외벌이'}</span>
-        <span>합산 연 <strong>${totalAnnual.toLocaleString()}만</strong> · 월 약 <strong>${Math.round(monthlyWon / 10000).toLocaleString()}만 원</strong></span>
+        ${modePill}
+        ${dualPill}
+        <span>합산 월 <strong>${info.monthlyWon.toLocaleString()}원</strong>
+        <span style="color:#94a3b8;">(연 약 ${info.annualTotalMan.toLocaleString()}만)</span></span>
       `;
 
+      // 일정/자격 탭 판정표 제목 & 배지
+      document.getElementById("incomeTableTitle").textContent =
+        `실시간 ${info.hh}인 가구 소득 판정표`;
+      const badge = document.getElementById("tableBasisBadge");
+      badge.textContent = info.isMonthly ? "건강보험 보수월액 기준" : "연봉(원천징수)÷12 참고";
+      badge.className = `pill ${info.isMonthly ? "basis-monthly" : "basis-annual"}`;
+
+      const hhNote6 = info.hh === 6 ? " (추정)" : "";
       const rows = [
-        { label: "제9차 60㎡ 이하 (일반)", lim: isDual ? INCOME_LIMITS.p9_small_dual : INCOME_LIMITS.p9_small_single },
-        { label: "제9차 60㎡ 이하 (우선배정 40%)", lim: isDual ? INCOME_LIMITS.p9_small_prio_dual : INCOME_LIMITS.p9_small_prio_single },
-        { label: "제9차 60㎡ 초과 (84㎡ 일반)", lim: isDual ? INCOME_LIMITS.p9_large_dual : INCOME_LIMITS.p9_large_single },
-        { label: "제9차 60㎡ 초과 (우선배정 40%)", lim: isDual ? INCOME_LIMITS.p9_large_prio_dual : INCOME_LIMITS.p9_large_prio_single },
-        { label: "제52차 60㎡ 이하 (매입/3·4순위)", lim: isDual ? INCOME_LIMITS.p52_small_buy_dual : INCOME_LIMITS.p52_small_buy_single },
-        { label: "제52차 60㎡ 초과 (84㎡ 일반)", lim: isDual ? INCOME_LIMITS.p52_large_dual : INCOME_LIMITS.p52_large_single }
+        {
+          label: `제9차 60㎡ 이하 일반 (${lim.p9SmallPct}%)${hhNote6}`,
+          lim: lim.p9Small,
+          disabled: !lim.can9,
+          disabledText: "2인 이상(신혼)"
+        },
+        {
+          label: `제9차 60㎡ 이하 우선배정 40% (${lim.p9SmallPrioPct}%)${hhNote6}`,
+          lim: lim.p9SmallPrio,
+          disabled: !lim.can9,
+          disabledText: "2인 이상(신혼)"
+        },
+        {
+          label: `제9차 60㎡ 초과 일반 (${lim.p9LargePct}%)`,
+          lim: lim.p9Large,
+          disabled: !lim.can9,
+          disabledText: "2인 이상(신혼)"
+        },
+        {
+          label: `제9차 60㎡ 초과 우선배정 40% (${lim.p9LargePrioPct}%)${hhNote6}`,
+          lim: lim.p9LargePrio,
+          disabled: !lim.can9,
+          disabledText: "2인 이상(신혼)"
+        },
+        {
+          label: `제52차 60㎡ 이하 건설형 1·2순위 (${lim.p52Const12Pct}% · 맞벌이완화無)`,
+          lim: lim.p52Const12
+        },
+        {
+          label: `제52차 60㎡ 이하 매입형 / 건설형 3·4순위 (${lim.p52SmallPct}%)`,
+          lim: lim.p52Small
+        },
+        {
+          label: `제52차 60㎡ 초과 (${lim.p52LargePct}%)`,
+          lim: lim.p52Large
+        }
       ];
+
       document.getElementById("incomeTableWrap").innerHTML = `
         <table class="mini">
-          <thead><tr><th>기준 (${isDual ? '맞벌이' : '외벌이'})</th><th>월 한도</th><th>판정</th></tr></thead>
+          <thead>
+            <tr>
+              <th>공고 · 면적 기준 (${info.hh}인 · ${info.isDual ? '맞벌이' : '외벌이'})</th>
+              <th>월 소득 한도</th>
+              <th>판정 / 여유·초과</th>
+            </tr>
+          </thead>
           <tbody>
             ${rows.map(r => {
-              const ok = monthlyWon <= r.lim;
+              if (r.disabled || !r.lim) {
+                return `<tr class="row-no"><td>${r.label}</td><td>-</td><td>${r.disabledText || '미해당'}</td></tr>`;
+              }
+              const diff = r.lim - info.monthlyWon;
+              const ok = diff >= 0;
               return `<tr class="${ok ? 'row-ok' : 'row-no'}">
                 <td>${r.label}</td>
-                <td>${Math.round(r.lim / 10000).toLocaleString()}만</td>
-                <td><strong>${ok ? '적격' : '초과'}</strong></td>
+                <td>${r.lim.toLocaleString()}원</td>
+                <td>
+                  <strong>${ok ? '적격' : '초과'}</strong>
+                  <span class="${ok ? 'diff-ok' : 'diff-no'}">${ok ? '-' : '+'}${Math.abs(diff).toLocaleString()}원</span>
+                </td>
               </tr>`;
             }).join("")}
           </tbody>
         </table>
       `;
+
+      // 총자산 · 자동차 자가진단 UI
+      document.getElementById("assetLimitPill").textContent =
+        `자산 ${formatManwon(assetLim.total)} · 차 ${assetLim.car.toLocaleString()}만`;
+
+      const tAsset = state.totalAssetMan === "" ? null : Number(state.totalAssetMan);
+      const tCar = state.maxCarMan === "" ? null : Number(state.maxCarMan);
+      const assetBox = document.getElementById("assetResultBox");
+      if (tAsset === null && tCar === null) {
+        assetBox.innerHTML = `<span style="color:#64748b;">보유 총자산(만원) 또는 최고 차량가액(만원)을 입력하면 <strong>${assetLim.label}</strong> 기준으로 즉시 판정합니다.</span>`;
+      } else {
+        const assetMsg = tAsset === null
+          ? `총자산: 미입력 (한도 ${formatManwon(assetLim.total)}원)`
+          : (tAsset <= assetLim.total
+            ? `<strong style="color:#166534;">총자산 적격</strong> (${tAsset.toLocaleString()}만 ≤ ${assetLim.total.toLocaleString()}만 · 여유 ${(assetLim.total - tAsset).toLocaleString()}만)`
+            : `<strong style="color:#b91c1c;">총자산 초과</strong> (${tAsset.toLocaleString()}만 > ${assetLim.total.toLocaleString()}만 · +${(tAsset - assetLim.total).toLocaleString()}만)`);
+        const carMsg = tCar === null
+          ? `자동차: 미입력 (한도 ${assetLim.car.toLocaleString()}만 원)`
+          : (tCar <= assetLim.car
+            ? `<strong style="color:#166534;">자동차 적격</strong> (${tCar.toLocaleString()}만 ≤ ${assetLim.car.toLocaleString()}만 · 여유 ${(assetLim.car - tCar).toLocaleString()}만)`
+            : `<strong style="color:#b91c1c;">자동차 초과</strong> (${tCar.toLocaleString()}만 > ${assetLim.car.toLocaleString()}만 · +${(tCar - assetLim.car).toLocaleString()}만)`);
+        assetBox.innerHTML = `${assetMsg}<br>${carMsg}`;
+      }
     }
 
     function renderListOnly() {
       const listEl = document.getElementById("complexList");
       const items = getFiltered();
       const okCount = items.filter(c => checkEligibility(c).eligible).length;
-      document.getElementById("countLabel").textContent = `표시 ${items.length}곳 (적격 ${okCount} · 초과 ${items.length - okCount})`;
+      document.getElementById("countLabel").textContent =
+        `표시 ${items.length}곳 (적격 ${okCount} · 초과 ${items.length - okCount})`;
 
       listEl.innerHTML = "";
       items.forEach(c => {
@@ -1114,7 +1666,8 @@
         const card = document.createElement("div");
         const cls = ["card"];
         if (c.isNew9) cls.push("new-9th");
-        else if (c.size <= 59) cls.push("small");
+        else if (c.size > 85) cls.push("over85");
+        else if (c.size <= 60) cls.push("small");
         if (!el.eligible) cls.push("ineligible");
         if (c.id === state.selectedId) cls.push("selected");
         card.className = cls.join(" ");
@@ -1122,29 +1675,36 @@
         const badges = [];
         if (c.isNew9) badges.push(`<span class="badge purple">★ 제9차 신규</span>`);
         if (c.u9 > 0) badges.push(`<span class="badge ${el.ok9 ? 'purple' : 'gray'}">9차 ${c.u9}호</span>`);
-        if (c.u52 > 0) badges.push(`<span class="badge ${el.ok52 ? '' : 'gray'}">52차 ${c.u52}호</span>`);
+        if (c.u52 > 0) {
+          const b52Cls = !el.ok52 ? "gray" : (el.p52Tier === "34" ? "amber" : "");
+          const b52Txt = el.p52Tier === "34" ? `52차 ${c.u52}호(3·4순위)` : `52차 ${c.u52}호`;
+          badges.push(`<span class="badge ${b52Cls}">${b52Txt}</span>`);
+        }
+        if (c.size > 85) badges.push(`<span class="badge sky">85㎡초과·청약예금</span>`);
         if (el.ok9Prio) badges.push(`<span class="badge amber">우선배정 가능</span>`);
         if (!el.eligible) badges.push(`<span class="badge red">소득초과</span>`);
 
-        const deferHtml = applyDefer(c)
+        const deferHtml = (state.defer30 && c.u9 > 0 && state.program !== "52")
           ? `<div class="card-defer">30% 유예 적용: 초기 <strong>${formatManwon(effDep)}</strong> · 유예 ${formatManwon(Math.round(c.deposit * 0.3))} (월 ~${Math.round((c.deposit * 0.3 * 0.0273) / 12)}만)</div>`
-          : (state.defer30 && c.u9 > 0 && state.program === "ALL"
-            ? `<div class="card-defer">9차로 신청할 때만 유예: 초기 ${formatManwon(Math.round(c.deposit * 0.7))}</div>` : "");
+          : "";
 
         const distHtml = state.myPin
           ? `<div class="card-dist">★ 관심 위치에서 약 ${haversineKm(state.myPin.lat, state.myPin.lng, c.lat, c.lng).toFixed(2)} km</div>`
           : "";
 
+        const sizeBadgeCls = !el.eligible ? "gray" : (c.size > 85 ? "sky" : (c.size > 60 ? "" : "green"));
+        const extraNotes = [c.u9Note, c.u52Note].filter(Boolean).join(" / ");
+
         card.innerHTML = `
           <div class="card-title">
             <span>${c.name}</span>
-            <span class="badge ${el.eligible ? (c.size === 84 ? '' : 'green') : 'gray'}">${c.size}㎡</span>
+            <span class="badge ${sizeBadgeCls}">${c.size}㎡</span>
           </div>
           <div class="badges">${badges.join("")}</div>
           <div class="card-meta">
-            ${c.district} · ${c.supplyType} · ${c.year}<br>
+            ${c.district} · ${c.supplyType} · ${c.heating} · ${c.year}<br>
             보증금 <strong>${formatManwon(c.deposit)}원</strong>
-            ${c.u9Note ? ` · (${c.u9Note})` : ""}
+            ${extraNotes ? `<br><span style="color:#6b7280;font-size:10.5px;">${extraNotes}</span>` : ""}
           </div>
           ${deferHtml}
           <div class="card-proscons">
@@ -1163,58 +1723,68 @@
       const items = getFiltered();
       const visibleIds = new Set(items.map(i => i.id));
 
-      complexes.forEach(c => {
-        const el = checkEligibility(c);
-        const effDep = effectiveDeposit(c);
-        let bgColor = "#2563eb";
-        let opacity = "1";
-        let zIdx = 100;
+      if (map) {
+        complexes.forEach(c => {
+          const el = checkEligibility(c);
+          const effDep = effectiveDeposit(c);
+          let bgColor = "#2563eb";
+          let opacity = "1";
+          let zIdx = 100;
 
-        if (!el.eligible) {
-          bgColor = "#9ca3af";
-          opacity = "0.72";
-          zIdx = 20;
-        } else if (c.isNew9) {
-          bgColor = "#7c3aed";
-          zIdx = 300;
-        } else if (c.size <= 59) {
-          bgColor = "#16a34a";
-          zIdx = 90;
+          if (!el.eligible) {
+            bgColor = "#9ca3af";
+            opacity = "0.72";
+            zIdx = 20;
+          } else if (c.isNew9) {
+            bgColor = "#7c3aed";
+            zIdx = 300;
+          } else if (el.isOnly52Tier34) {
+            bgColor = "#d97706";
+            zIdx = 80;
+          } else if (c.size > 85) {
+            bgColor = "#0284c7";
+            zIdx = 95;
+          } else if (c.size <= 60) {
+            bgColor = "#16a34a";
+            zIdx = 90;
+          }
+
+          const suffix = !el.eligible ? " (초과)" : (el.isOnly52Tier34 ? " (3·4순위)" : "");
+          const label = `${c.isNew9 && el.eligible ? "★" : ""}${c.size}㎡ · ${formatManwon(effDep)}${suffix}`;
+          const iconObj = {
+            content: `<div style="background:${bgColor};opacity:${opacity};color:#fff;padding:4px 8px;border-radius:14px;font-size:11px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.28);white-space:nowrap;">${label}</div>`,
+            anchor: new naver.maps.Point(45, 14)
+          };
+
+          let m = markers.get(c.id);
+          if (!m) {
+            m = new naver.maps.Marker({
+              position: new naver.maps.LatLng(c.lat, c.lng),
+              map: map,
+              title: c.name,
+              icon: iconObj,
+              zIndex: zIdx
+            });
+            naver.maps.Event.addListener(m, 'click', () => selectComplex(c, false));
+            markers.set(c.id, m);
+          } else {
+            m.setIcon(iconObj);
+            m.setZIndex(zIdx);
+          }
+          m.setMap(visibleIds.has(c.id) ? map : null);
+        });
+
+        if (state.selectedId) {
+          const target = items.find(c => c.id === state.selectedId);
+          if (target) drawDistanceLine(target);
+          else { if (infoWindow) infoWindow.close(); drawDistanceLine(null); }
         }
-
-        const label = `${c.isNew9 && el.eligible ? "★" : ""}${c.size}㎡ · ${formatManwon(effDep)}${!el.eligible ? " (초과)" : ""}`;
-        const iconObj = {
-          content: `<div style="background:${bgColor};opacity:${opacity};color:#fff;padding:4px 8px;border-radius:14px;font-size:11px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.28);white-space:nowrap;">${label}</div>`,
-          anchor: new naver.maps.Point(45, 14)
-        };
-
-        let m = markers.get(c.id);
-        if (!m) {
-          m = new naver.maps.Marker({
-            position: new naver.maps.LatLng(c.lat, c.lng),
-            map: map,
-            title: c.name,
-            icon: iconObj,
-            zIndex: zIdx
-          });
-          naver.maps.Event.addListener(m, 'click', () => selectComplex(c, false));
-          markers.set(c.id, m);
-        } else {
-          m.setIcon(iconObj);
-          m.setZIndex(zIdx);
-        }
-        m.setMap(visibleIds.has(c.id) ? map : null);
-      });
-
-      if (state.selectedId) {
-        const target = items.find(c => c.id === state.selectedId);
-        if (target) drawDistanceLine(target);
-        else { infoWindow.close(); drawDistanceLine(null); }
       }
       renderListOnly();
     }
 
     function fitAllVisible() {
+      if (!map) return;
       const items = getFiltered();
       if (items.length === 0) return;
       const bounds = new naver.maps.LatLngBounds();
@@ -1229,13 +1799,97 @@
       document.getElementById("mapToast").style.display = on ? "block" : "none";
     }
 
-    naver.maps.Event.addListener(map, 'click', (e) => {
-      if (!state.pinMode) return;
-      state.myPin = { lat: e.coord.lat(), lng: e.coord.lng() };
-      localStorage.setItem("sh_my_pin", JSON.stringify(state.myPin));
-      setPinMode(false);
-      updateMyPinMarker();
+    // =========================================================================
+    // 7. 이벤트 바인딩
+    // =========================================================================
+    // 라디오 토글: 모드 전환 시 각 모드의 저장값 그대로 복원 (덮어쓰기 없음)
+    document.querySelectorAll('input[name="incomeMode"]').forEach(radio => {
+      radio.addEventListener("change", (e) => {
+        if (!e.target.checked) return;
+        state.incomeMode = e.target.value;
+        syncInputsFromState();
+        persistState();
+        render();
+      });
+    });
+
+    // 본인 / 배우자 소득 입력 (현재 활성 모드 객체에만 독립 저장)
+    document.getElementById("myIncome").addEventListener("input", (e) => {
+      const val = Math.max(0, Number(e.target.value) || 0);
+      if (state.incomeMode === "monthly") state.monthly.my = val;
+      else state.annual.my = val;
+      persistState();
       render();
+    });
+    document.getElementById("spouseIncome").addEventListener("input", (e) => {
+      const val = Math.max(0, Number(e.target.value) || 0);
+      if (state.incomeMode === "monthly") state.monthly.spouse = val;
+      else state.annual.spouse = val;
+      persistState();
+      render();
+    });
+    document.getElementById("otherMonthly").addEventListener("input", (e) => {
+      state.otherMonthly = Math.max(0, Number(e.target.value) || 0);
+      persistState();
+      render();
+    });
+
+    // 다른 모드 값 환산 복사 버튼
+    document.getElementById("copyOtherModeBtn").addEventListener("click", () => {
+      if (state.incomeMode === "monthly") {
+        state.monthly.my = Math.round((state.annual.my * 10000) / 12);
+        state.monthly.spouse = Math.round((state.annual.spouse * 10000) / 12);
+      } else {
+        state.annual.my = Math.round((state.monthly.my * 12) / 10000);
+        state.annual.spouse = Math.round((state.monthly.spouse * 12) / 10000);
+      }
+      syncInputsFromState();
+      persistState();
+      render();
+    });
+
+    // 저장값 초기화
+    document.getElementById("resetIncomeBtn").addEventListener("click", () => {
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_SAVED));
+      Object.assign(state, fresh);
+      syncInputsFromState();
+      persistState();
+      render();
+    });
+
+    // 가구원수 / 출생자녀 가산 / 납부유예 / 소득초과 숨기기
+    document.getElementById("householdSize").addEventListener("change", (e) => {
+      state.householdSize = Number(e.target.value) || 2;
+      syncInputsFromState();
+      persistState();
+      render();
+    });
+    document.getElementById("childBonus").addEventListener("change", (e) => {
+      state.childBonus = e.target.value;
+      persistState();
+      render();
+    });
+    document.getElementById("deferToggle").addEventListener("change", (e) => {
+      state.defer30 = e.target.checked;
+      persistState();
+      render();
+    });
+    document.getElementById("hideIneligible").addEventListener("change", (e) => {
+      state.hideIneligible = e.target.checked;
+      persistState();
+      render();
+    });
+
+    // 자산 / 자동차 자가진단 입력
+    document.getElementById("totalAssetInput").addEventListener("input", (e) => {
+      state.totalAssetMan = e.target.value === "" ? "" : Math.max(0, Number(e.target.value) || 0);
+      persistState();
+      updateIncomeUI();
+    });
+    document.getElementById("maxCarInput").addEventListener("input", (e) => {
+      state.maxCarMan = e.target.value === "" ? "" : Math.max(0, Number(e.target.value) || 0);
+      persistState();
+      updateIncomeUI();
     });
 
     // 탭 전환
@@ -1248,31 +1902,13 @@
       });
     });
 
-    // 보고서 내 단지 바로가기 버튼
+    // 보고서 내 단지 바로가기
     document.querySelectorAll(".map-link").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = Number(btn.dataset.jump);
         const target = complexes.find(c => c.id === id);
         if (target) selectComplex(target, true);
       });
-    });
-
-    // 소득 입력 / 납부유예 이벤트
-    document.getElementById("myIncome").addEventListener("input", (e) => {
-      state.myAnnual = Number(e.target.value) || 0;
-      render();
-    });
-    document.getElementById("spouseIncome").addEventListener("input", (e) => {
-      state.spouseAnnual = Number(e.target.value) || 0;
-      render();
-    });
-    document.getElementById("deferToggle").addEventListener("change", (e) => {
-      state.defer30 = e.target.checked;
-      render();
-    });
-    document.getElementById("hideIneligible").addEventListener("change", (e) => {
-      state.hideIneligible = e.target.checked;
-      render();
     });
 
     // 필터 버튼
@@ -1297,15 +1933,17 @@
       render();
     });
 
-    // 컨트롤 & 단축키
+    // 지도 컨트롤 & 단축키
     document.getElementById("zoomInBtn").addEventListener("click", zoomIn);
     document.getElementById("zoomOutBtn").addEventListener("click", zoomOut);
     document.getElementById("floatFitBtn").addEventListener("click", fitAllVisible);
     document.getElementById("fitBoundsBtn").addEventListener("click", fitAllVisible);
     document.getElementById("goPinBtn").addEventListener("click", () => {
       if (!state.myPin) { setPinMode(true); return; }
-      map.panTo(new naver.maps.LatLng(state.myPin.lat, state.myPin.lng));
-      map.setZoom(15, true);
+      if (map) {
+        map.panTo(new naver.maps.LatLng(state.myPin.lat, state.myPin.lng));
+        map.setZoom(15, true);
+      }
     });
     document.getElementById("pinModeBtn").addEventListener("click", () => setPinMode(!state.pinMode));
     document.getElementById("clearPinBtn").addEventListener("click", () => {
@@ -1317,72 +1955,17 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
       if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomIn(); }
       else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomOut(); }
       else if (e.key === "0") { e.preventDefault(); fitAllVisible(); }
-      else if (e.key === "Escape") { setPinMode(false); infoWindow.close(); }
+      else if (e.key === "Escape") { setPinMode(false); if (infoWindow) infoWindow.close(); }
     });
 
+    // 초기 렌더링
+    syncInputsFromState();
     updateMyPinMarker();
     render();
-  </script>
-  <script>
-  (() => {
-    // 가점 계산
-    const SCORE_IDS = ["aY","aM","aC","bY","bM","bC","penalty"];
-    const resPt = m => m >= 120 ? 5 : m >= 84 ? 4 : m >= 60 ? 3 : m >= 36 ? 2 : 1;
-    const cnt9Pt = n => n >= 120 ? 5 : n >= 84 ? 4 : n >= 60 ? 3 : n >= 36 ? 2 : 1;
-    const cnt52Pt = n => n >= 96 ? 5 : n >= 84 ? 4 : n >= 72 ? 3 : n >= 60 ? 2 : n >= 24 ? 1 : 0;
-    const val = id => document.getElementById(id).value;
-    const num = id => Math.max(0, Math.floor(Number(val(id)) || 0));
-    const ym = m => `${Math.floor(m / 12)}년 ${m % 12}개월`;
-
-    function renderScore() {
-      const has = id => val(id) !== "";
-      const people = [["본인","a"],["배우자","b"]].map(([name,k]) => ({
-        name, m: num(k+"Y") * 12 + num(k+"M"), c: num(k+"C"),
-        hasRes: has(k+"Y") || has(k+"M"), hasCnt: has(k+"C")
-      }));
-      const [a,b] = people;
-      const out9 = document.getElementById("score9");
-      if (people.every(p => p.hasRes && p.hasCnt)) {
-        const m = a.m + b.m, c = a.c + b.c, p = Number(val("penalty"));
-        const r = resPt(m), n = cnt9Pt(c), total = r + n - p;
-        const needM = [0,36,60,84,120][r], needC = [0,36,60,84,120][n];
-        const gap = [];
-        if (r < 5) gap.push(`거주 ${ym(needM - m)} 더 있으면 +1점`);
-        if (n < 5) gap.push(`회차 ${needC - c}회 더 있으면 +1점`);
-        out9.innerHTML = `<div class="total">${total} / 10점</div>
-          <div>거주 합산 ${ym(m)}: <strong>${r}점</strong></div>
-          <div>회차 합산 ${c}회: <strong>${n}점</strong></div>
-          ${p ? `<div>감점: <strong>-${p}점</strong></div>` : ""}
-          <p class="hint">${total === 10 ? "만점입니다. 동점자는 전산추첨하므로 당첨 보장은 아닙니다." : gap.join(" / ")}${gap.length ? " (이번 공고는 2026.12.21 기준으로 고정)" : ""}<br>점수순으로 모집호수의 500% 내외만 서류심사 대상이 됩니다. 커트라인은 알 수 없습니다.</p>`;
-      } else {
-        out9.innerHTML = `<p class="hint">본인과 배우자의 거주기간·회차를 모두 입력하면 점수가 나옵니다. 해당이 없으면 0을 넣으세요.</p>`;
-      }
-      const rows = people.filter(p => p.hasRes && p.hasCnt).map(p =>
-        `<tr><td>${p.name}</td><td>${resPt(p.m)}점</td><td>${cnt52Pt(p.c)}점</td><td><strong>${resPt(p.m) + cnt52Pt(p.c)} / 10</strong></td><td>${p.c >= 24 ? "충족" : "미충족"}</td></tr>`).join("");
-      document.getElementById("score52").innerHTML = rows
-        ? `<table class="mini"><thead><tr><th></th><th>거주</th><th>회차</th><th>소계</th><th>84㎡ 1순위 24회</th></tr></thead><tbody>${rows}</tbody></table>
-           <p class="hint">전체 25점 중 무주택기간·나이·부양가족(15점)과 감점은 빠져 있습니다. 1순위는 소득 요건도 필요합니다.</p>`
-        : `<p class="hint">한 사람의 값을 입력하면 비교표가 나옵니다.</p>`;
-    }
-
-    try {
-      const saved = JSON.parse(localStorage.getItem("sh_score") || "{}");
-      SCORE_IDS.forEach(id => { if (saved[id] !== undefined) document.getElementById(id).value = saved[id]; });
-    } catch (e) {}
-    function saveScore() {
-      try { localStorage.setItem("sh_score", JSON.stringify(Object.fromEntries(SCORE_IDS.map(id => [id, val(id)])))); } catch (e) {}
-    }
-    SCORE_IDS.forEach(id => document.getElementById(id).addEventListener("input", () => { saveScore(); renderScore(); }));
-    document.getElementById("scoreReset").addEventListener("click", () => {
-      SCORE_IDS.forEach(id => document.getElementById(id).value = id === "penalty" ? "0" : "");
-      saveScore(); renderScore();
-    });
-    renderScore();
-  })();
   </script>
 </body>
 </html>
